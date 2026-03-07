@@ -2771,14 +2771,13 @@ let selectedQuickReplies = new Set();
     try {
       // [修改] 将AI命名改为手动输入
       // const description = await getAvatarDescriptionFromApi(base64Url);
-      const description = await showCustomPrompt("命名群头像", "请为这个新群头像命名");
-
+  const description = await showCustomPrompt("Name Group Avatar", "Please name this new group avatar.");
       // [修改] 检查是否输入了名称
       // if (!description) {
       //   throw new Error("AI未能成功描述图片。");
       // }
       if (!description || !description.trim()) {
-        await showCustomAlert("操作取消", "你没有输入名称，已取消上传。");
+    await showCustomAlert("Operation Canceled", "You did not enter a name; the upload has been canceled.");
         event.target.value = null; // 清空 input
         return;
       }
@@ -2799,7 +2798,7 @@ let selectedQuickReplies = new Set();
       
       // [修改] 更改成功提示
       // await showCustomAlert("上传成功！", `AI已将新群头像命名为：“${description}”\n\n图片将在后台静默上传到图床...`);
-      await showCustomAlert("上传成功！", `群头像已命名为：“${description}”\n\n图片将在后台静默上传到图床...`);
+      await showCustomAlert("Upload Successful!", `The group avatar has been named: “${description}”\n\nThe image will be silently uploaded to the image hosting service in the background...`);
 
       // 【【【已修复的调用】】】
       (async () => {
@@ -2814,9 +2813,9 @@ let selectedQuickReplies = new Set();
 
     } catch (error) {
       // [修改] 更改失败提示
-      console.error("本地群头像上传及识别失败:", error);
+      console.error("Local group avatar upload and recognition failed:", error);
       // await showCustomAlert("操作失败", `无法为头像命名，请检查（主/副）API配置是否正确并支持Vision。\n错误: ${error.message}`);
-      await showCustomAlert("操作失败", `上传时发生错误。\n错误: ${error.message}`);
+      await showCustomAlert("Operation failed.", `An error occurred while uploading.\nError: ${error.message}`);
     } finally {
       event.target.value = null;
     }
@@ -2840,14 +2839,14 @@ let selectedQuickReplies = new Set();
     try {
       // [修改] 将AI命名改为手动输入
       // const description = await getAvatarDescriptionFromApi(base64Url);
-      const description = await showCustomPrompt("命名头像", "请为这个新头像命名");
+      const description = await showCustomPrompt("Name Avatar", "Please name this new avatar.");
       
       // [修改] 检查是否输入了名称
       // if (!description) {
       //   throw new Error("AI未能成功描述图片。");
       // }
       if (!description || !description.trim()) {
-        await showCustomAlert("操作取消", "你没有输入名称，已取消上传。");
+        await showCustomAlert("Operation Canceled", "You did not enter a name; the upload has been canceled.");
         event.target.value = null; // 清空 input
         return;
       }
@@ -2868,7 +2867,7 @@ let selectedQuickReplies = new Set();
       
       // [修改] 更改成功提示
       // await showCustomAlert("上传成功！", `AI已将新头像命名为：“${description}”\n\n图片将在后台静默上传到图床...`);
-      await showCustomAlert("上传成功！", `头像已命名为：“${description}”\n\n图片将在后台静默上传到图床...`);
+      await showCustomAlert("Upload Successful!", `The avatar has been named: “${description}”\n\nThe image will be silently uploaded to the image hosting service in the background...`);
       
       // 【【【已修复的调用】】】
       (async () => {
@@ -2883,9 +2882,9 @@ let selectedQuickReplies = new Set();
 
     } catch (error) {
       // [修改] 更改失败提示
-      console.error("本地头像上传及识别失败:", error);
+      console.error("Local avatar upload and recognition failed:", error);
       // await showCustomAlert("操作失败", `无法为头像命名，请检查（主/副）API配置是否正确并支持Vision。\n错误: ${error.message}`);
-      await showCustomAlert("操作失败", `上传时发生错误。\n错误: ${error.message}`);
+      await showCustomAlert("Operation failed.", `An error occurred while uploading.\nError: ${error.message}`);
     } finally {
       event.target.value = null;
     }
@@ -2909,10 +2908,10 @@ let selectedQuickReplies = new Set();
       state.apiConfig;
 
     if (!proxyUrl || !apiKey || !model) {
-      throw new Error("主API和副API均未配置或配置不完整。");
+      throw new Error("Both the main API and secondary API are either not configured or configured incompletely.");
     }
 
-    const prompt = "请为这张图片起一个简洁的、适合作为头像库标签的名字。例如：“微笑自拍”、“阳光下的猫咪”、“蓝发动漫少女”。请直接回答名字，不要加任何多余的解释。";
+    const prompt = "Please provide a concise name for this image suitable as an avatar library tag. For example: 'Smiling Selfie', 'Cat in the Sun', 'Blue-Haired Anime Girl'. Please respond with the name only, without any additional explanation.";
 
     let isGemini = proxyUrl.includes('generativelanguage');
     let response;
@@ -2973,7 +2972,7 @@ let selectedQuickReplies = new Set();
 
     if (!response.ok) {
       const errorData = await response.json();
-      throw new Error(`API 错误: ${errorData.error.message}`);
+      throw new Error(`API Error: ${errorData.error.message}`);
     }
 
     const data = await response.json();
@@ -2987,7 +2986,7 @@ let selectedQuickReplies = new Set();
   async function syncCharacterNameInGroups(characterChat) {
 
     if (!characterChat || characterChat.isGroup) {
-      console.warn("syncCharacterNameInGroups: 传入的不是有效的单聊对象，已跳过同步。");
+      console.warn("syncCharacterNameInGroups: The provided object is not a valid one-on-one chat, synchronization skipped.");
       return;
     }
 
@@ -2995,7 +2994,7 @@ let selectedQuickReplies = new Set();
     const newRemarkName = characterChat.name;
     const newOriginalName = characterChat.originalName;
 
-    console.log(`正在为角色 ${characterId} 同步所有群聊内的名称信息...`);
+    console.log(`Synchronizing name information for character ${characterId} across all group chats...`);
 
 
     for (const chatId in state.chats) {
@@ -3025,7 +3024,7 @@ let selectedQuickReplies = new Set();
 
           if (needsDbUpdate) {
             await db.chats.put(groupChat);
-            console.log(`成功将群聊 "${groupChat.name}" 中的成员信息更新`);
+            console.log(`Successfully updated member information in group chat "${groupChat.name}"`);
           }
         }
       }
@@ -3040,14 +3039,14 @@ let selectedQuickReplies = new Set();
   async function syncCharacterAvatarInGroups(characterChat) {
 
     if (!characterChat || characterChat.isGroup) {
-      console.warn("syncCharacterAvatarInGroups: 传入的不是有效的单聊对象，已跳过同步。");
+      console.warn("syncCharacterAvatarInGroups: The provided object is not a valid one-on-one chat, synchronization skipped.");
       return;
     }
 
     const characterId = characterChat.id;
     const newAvatar = characterChat.settings.aiAvatar;
 
-    console.log(`正在为角色 ${characterId} 同步所有群聊内的头像...`);
+    console.log(`Synchronizing avatar for character ${characterId} across all group chats...`);
 
 
     for (const groupChat of Object.values(state.chats)) {
@@ -3061,7 +3060,7 @@ let selectedQuickReplies = new Set();
 
 
           await db.chats.put(groupChat);
-          console.log(`成功将角色 ${characterId} 的新头像同步到群聊 "${groupChat.name}"`);
+          console.log(`Successfully synchronized the new avatar for character ${characterId} in group chat "${groupChat.name}"`);
         }
       }
     }
@@ -3082,7 +3081,7 @@ let selectedQuickReplies = new Set();
     const userOriginalName = state.qzoneSettings.nickname || '{{user}}';
     if (originalName === userOriginalName) {
 
-      return groupChat.settings.myNickname || '我';
+      return groupChat.settings.myNickname || 'Me';
     }
 
 
@@ -3221,7 +3220,7 @@ let selectedQuickReplies = new Set();
 }
 
  
-  function showDownloadToast(message = '📥 图片下载中...', type = 'success') {
+  function showDownloadToast(message = '📥 Downloading image...', type = 'success') {
     const toast = document.createElement('div');
     toast.textContent = message;
     toast.style.cssText = `
@@ -3287,10 +3286,10 @@ let selectedQuickReplies = new Set();
         document.body.removeChild(link);
       }, 100);
 
-      showDownloadToast('📥 图片下载中...');
+      showDownloadToast('📥 Downloading image...');
     } catch (error) {
-      console.error('❌ [NAI下载] 下载失败:', error);
-      showDownloadToast('下载失败，请重试', 'error');
+      console.error('❌ [NAI Download] Download failed:', error);
+      showDownloadToast('Download failed, please try again', 'error');
     }
   }
 // --- 新增：高端非侵入式通知 ---
@@ -3385,17 +3384,17 @@ function showToast(message, type = 'info', duration = 3000) {
   }
 
 
-  async function copyTextToClipboard(textToCopy, successMessage = '内容已复制到剪贴板！') {
+  async function copyTextToClipboard(textToCopy, successMessage = 'Content has been copied to the clipboard!') {
     if (!textToCopy) {
-      await showCustomAlert('复制失败', '没有可复制的内容。');
+      await showCustomAlert('Copy Failed', 'No content to copy.');
       return;
     }
     try {
       await navigator.clipboard.writeText(textToCopy);
-      await showCustomAlert('复制成功', successMessage);
+      await showCustomAlert('Copy Successful', successMessage);
     } catch (err) {
-      console.error('复制失败:', err);
-      await showCustomAlert('复制失败', '无法访问剪贴板。');
+      console.error('Copy Failed:', err);
+      await showCustomAlert('Copy Failed', 'Unable to access the clipboard.');
     }
   }
 
@@ -3424,7 +3423,7 @@ function showCustomPrompt(title, placeholder, initialValue = '', type = 'text', 
               input.value = JSON.stringify(templateObj, null, 2);
               input.focus();
             } catch (e) {
-              console.error("解析格式模板失败:", e);
+              console.error("Failed to parse format template:", e);
             }
           }
         });
@@ -3515,7 +3514,7 @@ function showChoiceModal(title, options) {
       
       // 创建“加载更多”按钮
       const loadMoreBtn = document.createElement('button');
-      loadMoreBtn.textContent = '加载更多...';
+      loadMoreBtn.textContent = 'Load more...';
       loadMoreBtn.style.cssText = 'background-color: #f0f0f0; color: #666; margin-top: 8px; width: 100%; border-radius: 8px; padding: 10px; border: none;';
       loadMoreBtn.style.display = 'none'; // 初始隐藏
 
@@ -3549,7 +3548,7 @@ function showChoiceModal(title, options) {
         // 如果还有剩余选项，显示加载更多按钮，否则隐藏
         if (renderedCount < options.length) {
             loadMoreBtn.style.display = 'block';
-            loadMoreBtn.textContent = `加载更多 (${options.length - renderedCount} 个剩余)`;
+            loadMoreBtn.textContent = `Load more (${options.length - renderedCount} remaining)`;
         } else {
             loadMoreBtn.style.display = 'none';
         }
@@ -3596,12 +3595,12 @@ function showChoiceModal(title, options) {
   
   async function getLrcContent() {
 
-    const choice = await showChoiceModal('选择歌词导入方式', [{
-        text: '📁 从本地文件 (.lrc)',
+    const choice = await showChoiceModal('Choose LRC import method', [{
+        text: '📁 From local file (.lrc)',
         value: 'file'
       },
       {
-        text: '📋 直接粘贴歌词文本',
+        text: '📋 Paste lyrics text directly',
         value: 'paste'
       }
     ]);
@@ -3632,8 +3631,8 @@ function showChoiceModal(title, options) {
     } else if (choice === 'paste') {
 
       const pastedText = await showCustomPrompt(
-        '粘贴歌词',
-        '请在此处粘贴完整的LRC格式歌词...',
+        'Paste lyrics',
+        'Please paste the complete LRC format lyrics here...',
         '',
         'textarea'
       );
@@ -3664,7 +3663,7 @@ async function requestPersistence() {
         // 1. 检查当前是否已经持久化
         const isPersisted = await navigator.storage.persisted();
         if (isPersisted) {
-            console.log("✅ [System] Storage is already persisted. (存储已持久化)");
+            console.log("✅ [System] Storage is already persisted.");
             return true;
         }
 
@@ -3673,14 +3672,14 @@ async function requestPersistence() {
         const isGranted = await navigator.storage.persist();
         
         if (isGranted) {
-            console.log("✅ [System] Storage permission granted. (持久化授权成功)");
-            // 可选：显示一个高端通知告诉用户数据安全了
+            console.log("✅ [System] Storage permission granted.");
+            // Optional: Show a high-end notification to inform the user that data is secure
             if (typeof showToast === 'function') {
-                // 等待 Toast 容器初始化后再显示，或者只在控制台显示
-                // showToast('本地数据已开启持久化保护', 'success'); 
+                // Wait for the Toast container to initialize before displaying, or just show in the console
+                // showToast('Local data persistence enabled', 'success'); 
             }
         } else {
-            console.warn("⚠️ [System] Storage permission denied. (持久化被拒绝，空间不足时可能会被清理)");
+            console.warn("⚠️ [System] Storage permission denied. (Persistence denied, data may be cleared when space is low)");
         }
         return isGranted;
     } else {
@@ -3695,7 +3694,7 @@ async function checkStorageQuota() {
         const quota = await navigator.storage.estimate();
         const usedMB = (quota.usage / 1024 / 1024).toFixed(2);
         const totalMB = (quota.quota / 1024 / 1024).toFixed(2);
-        console.log(`📊 [Storage] 已用: ${usedMB} MB / 可用: ${totalMB} MB`);
+    console.log(`📊 [Storage] Used: ${usedMB} MB / Available: ${totalMB} MB`);
     }
 }
 
@@ -3752,7 +3751,7 @@ function initDatabase(userId) {
       if (typeof book.content === 'string' && book.content.trim() !== '') {
         book.content = [{
           keys: [],
-          comment: '从旧版本迁移的条目',
+          comment: 'Migrated entry from old version',
           content: book.content
         }];
       } else if (!Array.isArray(book.content)) {
@@ -3768,9 +3767,9 @@ function initDatabase(userId) {
     });
   });
  window.db = db;
-    console.log(`[System] 已加载用户 ${userId} 的数据库`);
+    console.log(`[System] Loaded database for user ${userId}`);
  requestPersistence().then(() => {
-        checkStorageQuota(); // 顺便看一眼空间
+        checkStorageQuota(); // Check storage quota
     });
 }
   
@@ -3866,7 +3865,7 @@ function initDatabase(userId) {
 
   function renderXSocialScreen() {
 
-    console.log("渲染X社交页面");
+    console.log("Rendering X Social screen");
   }
   window.renderXSocialScreenProxy = renderXSocialScreen;
 
@@ -3893,9 +3892,9 @@ function initDatabase(userId) {
     const diffSeconds = Math.floor((now - date) / 1000);
     const diffMinutes = Math.floor(diffSeconds / 60);
     const diffHours = Math.floor(diffMinutes / 60);
-    if (diffMinutes < 1) return '刚刚';
-    if (diffMinutes < 60) return `${diffMinutes}分钟前`;
-    if (diffHours < 24) return `${diffHours}小时前`;
+    if (diffMinutes < 1) return 'Just now';
+    if (diffMinutes < 60) return `${diffMinutes} minutes ago`;
+    if (diffHours < 24) return `${diffHours} hours ago`;
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
@@ -3961,7 +3960,7 @@ function initDatabase(userId) {
           authorAvatar = npc.avatar || defaultGroupMemberAvatar;
           authorNickname = npc.name;
         } else {
-          authorNickname = post.authorOriginalName || '未知NPC';
+          authorNickname = post.authorOriginalName || 'Unknown NPC';
           authorAvatar = defaultGroupMemberAvatar;
         }
       }
@@ -3996,7 +3995,7 @@ function initDatabase(userId) {
           // 使用统一的多图布局（包括单张图片）
           imagesHtml = `<div class="post-images-grid grid-${imageCount}">`;
           imageUrls.forEach((url, index) => {
-            imagesHtml += `<img src="${url}" class="naiimag-image" alt="图片${index + 1}" loading="lazy" onerror="this.src='https://i.postimg.cc/KYr2qRCK/1.jpg'; this.alt='图片加载失败';">`;
+        imagesHtml += `<img src="${url}" class="naiimag-image" alt="Image ${index + 1}" loading="lazy" onerror="this.src='https://i.postimg.cc/KYr2qRCK/1.jpg'; this.alt='Image failed to load';">`;
           });
           imagesHtml += '</div>';
 
@@ -4011,7 +4010,7 @@ function initDatabase(userId) {
     if (post.type === 'repost') {
       const repostCommentHtml = post.repostComment ? `<div class="post-content">${post.repostComment.replace(/\n/g, '<br>')}</div>` : '';
       let originalAuthorAvatar = defaultAvatar;
-      let originalAuthorNickname = '原作者';
+      let originalAuthorNickname = 'Original Author';
       if (post.originalPost.authorId === 'user') {
         originalAuthorAvatar = state.qzoneSettings.avatar;
         originalAuthorNickname = state.qzoneSettings.nickname;
@@ -4042,7 +4041,7 @@ function initDatabase(userId) {
     let likesHtml = '';
     if (post.likes && post.likes.length > 0) {
       const displayLikes = post.likes.map(name => getDisplayNameByOriginalName(name)).join('、');
-      likesHtml = `<div class="post-likes-section"><svg class="like-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>${displayLikes} 觉得很赞</span></div>`;
+      likesHtml = `<div class="post-likes-section"><svg class="like-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>${displayLikes} likes</span></div>`;
     }
 
 
@@ -4067,7 +4066,7 @@ function initDatabase(userId) {
 
           if (comment.replyTo) {
             const repliedToDisplayName = getDisplayNameByOriginalName(comment.replyTo);
-            commentLineHtml = `<span class="commenter-name">${commenterDisplayName}</span> 回复 <span class="commenter-name">${repliedToDisplayName}</span>: ${innerCommentContent}`;
+            commentLineHtml = `<span class="commenter-name">${commenterDisplayName}</span> replied to <span class="commenter-name">${repliedToDisplayName}</span>: ${innerCommentContent}`;
           } else {
             commentLineHtml = `<span class="commenter-name">${commenterDisplayName}</span>: ${innerCommentContent}`;
           }
@@ -4120,7 +4119,7 @@ function initDatabase(userId) {
                 <div class="post-footer">
                     <div class="comment-section">
                         <img src="${commentAvatar}" class="comment-avatar">
-                        <input type="text" class="comment-input" placeholder="友善的评论是交流的起点">
+                        <input type="text" class="comment-input" placeholder="Friendly comments are the start of communication">
                         <button class="comment-sticker-btn">
         <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="10"></circle>
@@ -4131,7 +4130,7 @@ function initDatabase(userId) {
         </button>
                         <div class="at-mention-popup"></div>
                     </div>
-                    <button class="comment-send-btn">发送</button>
+                    <button class="comment-send-btn">Send</button>
                 </div>
             `;
 
@@ -4190,7 +4189,7 @@ function initDatabase(userId) {
     qzonePostsRenderCount = 0;
 
     if (qzonePostsCache.length === 0) {
-      postsListEl.innerHTML = '<p style="text-align:center; color: var(--text-secondary); padding: 30px 0;">这里空空如也，快来发布第一条说说吧！</p>';
+      postsListEl.innerHTML = '<p style="text-align:center; color: var(--text-secondary); padding: 30px 0;">It\'s empty here, be the first to post!</p>';
       return;
     }
 
@@ -4243,7 +4242,7 @@ function initDatabase(userId) {
 
     grid.innerHTML = '';
     if (state.userStickers.length === 0) {
-      grid.innerHTML = '<p style="text-align:center; color: var(--text-secondary); grid-column: 1 / -1; padding-top: 20px;">请先在聊天界面的<br>表情面板中添加表情包</p>';
+      grid.innerHTML = '<p style="text-align:center; color: var(--text-secondary); grid-column: 1 / -1; padding-top: 20px;">Please add sticker packs in the chat interface first</p>';
     } else {
       state.userStickers.forEach(sticker => {
         const item = document.createElement('div');
@@ -4313,7 +4312,7 @@ function initDatabase(userId) {
 
     const post = await db.qzonePosts.get(postId);
     if (!post) {
-      console.error("sendQzoneStickerComment: 找不到帖子:", postId);
+      console.error("sendQzoneStickerComment: No post found:", postId);
       return;
     }
 
@@ -4337,13 +4336,13 @@ function initDatabase(userId) {
     closeQzoneStickerPanel();
     await renderQzonePosts();
 
-    const postSummary = (post.publicText || post.content || `[图片动态]`).substring(0, 30);
+    const postSummary = (post.publicText || post.content || `[Image Post]`).substring(0, 30);
 
 
     for (const chatId in state.chats) {
       const chat = state.chats[chatId];
       if (!chat.isGroup) {
-        const intelligentPrompt = `[系统提示：'${state.qzoneSettings.nickname}' 在你的动态(ID: ${postId}, 内容摘要: “${postSummary}”)下发送了一个表情评论，意思是：“${sticker.name}”。请你对此作出回应。]`;
+        const intelligentPrompt = `[System Notice: '${state.qzoneSettings.nickname}' sent a sticker comment on your post (ID: ${postId}, Summary: "${postSummary}"), meaning: "${sticker.name}". Please respond accordingly.]`;
 
         const historyMessage = {
           role: 'system',
@@ -4384,7 +4383,7 @@ function initDatabase(userId) {
     const originalPost = await db.qzonePosts.get(repostTargetId);
 
     if (!originalPost) {
-      alert("错误：找不到要转发的原始动态。");
+      alert("Error: Original post not found for repost.");
       hideRepostModal();
       return;
     }
@@ -4401,7 +4400,7 @@ function initDatabase(userId) {
     await db.qzonePosts.add(newPost);
     hideRepostModal();
     await renderQzonePosts();
-    alert('转发成功！');
+    alert('Repost successful!');
   }
 
 
@@ -4413,7 +4412,7 @@ function initDatabase(userId) {
 
     if (items.length === 0) {
       const searchTerm = document.getElementById('favorites-search-input').value;
-      const message = searchTerm ? '未找到相关收藏' : '你的收藏夹是空的，<br>快去动态或聊天中收藏喜欢的内容吧！';
+      const message = searchTerm ? 'No related favorites found' : 'Your favorites list is empty, <br> go to posts or chats to favorite content you like!';
       listEl.innerHTML = `<p style="text-align:center; color: var(--text-secondary); padding: 50px 0;">${message}</p>`;
       return;
     }
@@ -4430,9 +4429,9 @@ function initDatabase(userId) {
 
       if (item.type === 'qzone_post') {
         const post = item.content;
-        sourceText = '来自动态';
+        sourceText = 'From Qzone Post';
         let authorAvatar = defaultAvatar,
-          authorNickname = '未知用户';
+          authorNickname = 'Unknown User';
 
         if (post.authorId === 'user') {
           authorAvatar = state.qzoneSettings.avatar;
@@ -4465,7 +4464,7 @@ function initDatabase(userId) {
           likesHtml = `
                             <div class="post-likes-section">
                                 <svg class="like-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                                <span>${post.likes.join('、')} 觉得很赞</span>
+                                <span>${post.likes.join('、')} liked this</span>
                             </div>`;
         }
 
@@ -4491,7 +4490,7 @@ function initDatabase(userId) {
               let commentLineHtml = '';
               if (comment.replyTo) {
                 const repliedToDisplayName = getDisplayNameByOriginalName(comment.replyTo);
-                commentLineHtml = `<span class="commenter-name">${commenterDisplayName}</span> 回复 <span class="commenter-name">${repliedToDisplayName}</span>: ${innerCommentContent}`;
+                commentLineHtml = `<span class="commenter-name">${commenterDisplayName}</span> replied to <span class="commenter-name">${repliedToDisplayName}</span>: ${innerCommentContent}`;
               } else {
                 commentLineHtml = `<span class="commenter-name">${commenterDisplayName}</span>: ${innerCommentContent}`;
               }
@@ -47683,22 +47682,22 @@ async function handleGenerateSimulatedReddit() {
 
     document.getElementById('add-chat-btn').addEventListener('click', async () => {
 
-      const choice = await showChoiceModal('创建新聊天', [{
-          text: '手动创建角色',
+      const choice = await showChoiceModal('Create a new chat', [{
+          text: 'Manually create a character',
           value: 'manual'
         },
         {
-          text: '从角色卡导入 (.json/.png)',
+          text: 'Import from character card (.json/.png)',
           value: 'import_card'
         }
       ]);
 
       if (choice === 'manual') {
 
-        const remarkName = await showCustomPrompt('创建新聊天 (第1/2步)', '请输入你想为Ta设置的【备注名】(例如: 哥哥)');
+        const remarkName = await showCustomPrompt('Create a new chat (Step 1/2)', 'Please enter a nickname for them (e.g., Brother)');
         if (!remarkName || !remarkName.trim()) return;
 
-        const originalName = await showCustomPrompt('创建新聊天 (第2/2步)', '请输入Ta的【本名】(例如: 李星辰，这个名字将用于AI识别)');
+        const originalName = await showCustomPrompt('Create a new chat (Step 2/2)', 'Please enter their real name (e.g., Li Xingchen, this name will be used for AI recognition)');
         if (!originalName || !originalName.trim()) return;
 
 
@@ -47716,14 +47715,14 @@ async function handleGenerateSimulatedReddit() {
             applicationReason: ''
           },
           status: {
-            text: '在线',
+            text: 'Online',
             lastUpdate: Date.now(),
             isBusy: false
           },
           settings: {
-            aiPersona: '这是一个通过手动创建的角色。',
-            myPersona: '我是谁呀。',
-            myNickname: '我',
+            aiPersona: 'This is a character created manually.',
+            myPersona: 'Who am I?',
+            myNickname: 'Me',
             maxMemory: 10,
             aiAvatar: defaultAvatar,
             myAvatar: defaultAvatar,
@@ -47741,7 +47740,7 @@ async function handleGenerateSimulatedReddit() {
             offlineMinLength: 100,
             offlineMaxLength: 300,
             offlinePresetId: null,
-            timeZone: 'Asia/Shanghai'
+            timeZone: 'Australia/Sydney'
           },
           history: [],
           musicData: {
@@ -47765,7 +47764,7 @@ async function handleGenerateSimulatedReddit() {
 
         } catch (error) {
         
-          console.warn("角色卡导入被取消:", error.message);
+          console.warn("Character card import was cancelled:", error.message);
         }
        
       }
@@ -47832,12 +47831,12 @@ async function handleGenerateSimulatedReddit() {
     if (chat) {
       const systemMessage = {
         role: 'system',
-        content: `[系统提示：上一首歌曲播放完毕，已自动为你切换到《${track.name}》 - ${track.artist}]`,
+        content: `[System Notice: The previous song has finished playing, automatically switched to "${track.name}" - ${track.artist}]`,
         timestamp: Date.now(),
-        isHidden: true // 这条消息用户看不见，但AI在下次回复时会读到
+        isHidden: true // This message is hidden from the user, but the AI will read it in the next response
       };
       chat.history.push(systemMessage);
-      await db.chats.put(chat); // 异步保存到数据库
+      await db.chats.put(chat); // Asynchronously save to the database
     }
   }
 });
@@ -47855,11 +47854,11 @@ async function handleGenerateSimulatedReddit() {
       if (!content || !state.activeChatId) return;
 
       const chat = state.chats[state.activeChatId];
-      if (content.startsWith('/n ') || content.startsWith('/旁白 ')) {
-        const narrationText = content.replace(/^\/n\s+|^\/旁白\s+/, '');
+      if (content.startsWith('/n ') || content.startsWith('/narration ')) {
+        const narrationText = content.replace(/^\/n\s+|^\/narration\s+/, '');
         
         const msg = {
-            role: 'system', // 设为 system 居中显示
+            role: 'system', // Set to system for centered display
             type: 'narration',
             content: narrationText,
             timestamp: Date.now()
