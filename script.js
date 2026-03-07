@@ -876,11 +876,10 @@ function findBestStickerMatch(meaning, availableStickers) {
     const randomIndex = Math.floor(Math.random() * bestCandidates.length);
     const chosenSticker = bestCandidates[randomIndex].sticker;
     
-    console.log(`[模糊随机匹配成功] AI含义: "${meaning}", 匹配到 ${bestCandidates.length} 个最佳选项, 随机选中: "${chosenSticker.name}", 相似度: ${highestScore.toFixed(2)}`);
-    return chosenSticker;
+console.log(`[Fuzzy random match success] AI meaning: "${meaning}", matched ${bestCandidates.length} best candidates, randomly selected: "${chosenSticker.name}", similarity: ${highestScore.toFixed(2)}`);    return chosenSticker;
   }
 
-  console.log(`[模糊随机匹配失败] AI含义: "${meaning}", 最高相似度为 ${highestScore.toFixed(2)}，未达到阈值 ${SIMILARITY_THRESHOLD}。`);
+  console.log(`[Fuzzy random match failed] AI meaning: "${meaning}", highest similarity: ${highestScore.toFixed(2)}, did not reach threshold ${SIMILARITY_THRESHOLD}.`);
   return null;
 }
 function getRandomValue(str) {
@@ -905,7 +904,7 @@ function isImage(content) {
 
     const mimeType = currentImageData.match(/^data:(.*);base64/)[1];
     return [{
-        text: '用户向你发送了一张图片'
+        text: 'The user has sent you an image.'
       },
       {
         inline_data: {
@@ -932,40 +931,39 @@ function getGeminiResponseText(data) {
     return data.candidates[0].content.parts[0].text;
   }
 
- 
-  console.error("API返回了非预期的格式:", data);
-  let errorReason = "AI返回了空内容或未知格式。";
+  console.error("API returned an unexpected format:", data);
+  let errorReason = "AI returned empty content or an unknown format.";
 
  
   if (data.candidates && Array.isArray(data.candidates) && data.candidates.length > 0 && data.candidates[0].finishReason === 'SAFETY') {
     const safetyRatings = data.candidates[0].safetyRatings;
     const blockedCategories = safetyRatings
       .filter(r => r.probability !== 'NEGLIGIBLE' && r.probability !== 'LOW')
-      .map(r => `${r.category} (概率: ${r.probability})`)
+      .map(r => `${r.category} (Probability: ${r.probability})`)
       .join(', ');
-    errorReason = `内容因安全策略被屏蔽。触发类别: ${blockedCategories || '未知'}`;
+    errorReason = `Content blocked due to safety policy. Triggered categories: ${blockedCategories || 'Unknown'}`;
   } 
   
   else if (data.promptFeedback?.blockReason) {
     const reason = data.promptFeedback.blockReason;
     const details = data.promptFeedback.safetyRatings?.map(r => `${r.category}: ${r.probability}`).join(', ');
-    errorReason = `内容因安全策略被屏蔽 (原因: ${reason})。详情: ${details || '无'}`;
+    errorReason = `Content blocked due to safety policy (Reason: ${reason}). Details: ${details || 'None'}`;
   } 
   
   else if (data.error?.message) { 
-    errorReason = `API错误: ${data.error.message}`;
+    errorReason = `API error: ${data.error.message}`;
   } 
  
   else if (data.message) { 
-    errorReason = `API错误: ${data.message}`;
+    errorReason = `API error: ${data.message}`;
   }
 
   else if (data.detail) {
-    errorReason = `API错误: ${data.detail}`;
+    errorReason = `API error: ${data.detail}`;
   }
  
   else if (data.error && typeof data.error === 'string') {
-      errorReason = `API错误: ${data.error}`;
+      errorReason = `API error: ${data.error}`;
   }
 
   throw new Error(errorReason);
@@ -982,7 +980,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function generatePin(deviceId, salt) {
     if (!deviceId || !salt) {
-      throw new Error("设备ID和密钥盐不能为空。");
+      throw new Error("Device ID and salt cannot be empty.");
     }
     const dataToHash = deviceId + salt;
     const dataBuffer = new TextEncoder().encode(dataToHash);
@@ -1026,13 +1024,13 @@ document.addEventListener('DOMContentLoaded', () => {
         cancelBtn.removeEventListener('click', onCancelClick);
 
         if (!userPin || !userPin.trim()) {
-          await showCustomAlert('操作取消', '您没有输入激活码。'); 
-          reject(new Error('用户取消了输入。'));
+          await showCustomAlert('Operation Cancelled', 'You did not enter an activation code.'); 
+          reject(new Error('User cancelled the input.'));
           return;
         }
 
        
-        await showCustomAlert("请稍候...", "正在验证激活码...");
+        await showCustomAlert("Please wait...", "Verifying activation code...");
 
 
         try {
@@ -1044,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             localStorage.setItem('ephonePinActivated', 'true');
             isPinActivated = true;
-            await showCustomAlert('激活成功！', '此功能已为您的设备永久解锁。');
+            await showCustomAlert('Activation Successful!', 'This feature has been permanently unlocked for your device.');
 
         
             updateLockedFeatureUI();
@@ -1053,13 +1051,13 @@ document.addEventListener('DOMContentLoaded', () => {
             resolve(true);
           } else {
             
-            await showCustomAlert('激活失败', '您输入的激活码不正确。');
-            reject(new Error('激活码不正确。'));
+            await showCustomAlert('Activation Failed', 'The activation code you entered is incorrect.');
+            reject(new Error('Incorrect activation code.'));
           }
         } catch (error) {
          
-          console.error("本地PIN码验证过程出错:", error);
-          await showCustomAlert('激活失败', `验证过程中发生错误：${error.message}`);
+          console.error("Error during local PIN verification:", error);
+          await showCustomAlert('Activation Failed', `An error occurred during verification: ${error.message}`);
           reject(error);
         }
      
@@ -1073,8 +1071,8 @@ document.addEventListener('DOMContentLoaded', () => {
         cancelBtn.removeEventListener('click', onCancelClick);
 
     
-        await showCustomAlert('操作取消', '激活流程已取消。'); 
-        reject(new Error('用户取消了激活。'));
+        await showCustomAlert('Operation Cancelled', 'The activation process has been cancelled.'); 
+        reject(new Error('User cancelled the activation.'));
       };
 
     
@@ -1110,7 +1108,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => {
    
     if (document.visibilityState === 'visible') {
-      console.log('应用已返回前台，正在检查更新...');
+      console.log('The application has returned to the foreground, checking for updates...');
      
       navigator.serviceWorker.ready.then(registration => {
        
@@ -1137,7 +1135,7 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         role: 'model',
         parts: [{
-          text: '好的，我明白了。我会严格遵守以上所有规则和设定。'
+          text: 'Okay, I understand. I will strictly adhere to all the rules and settings mentioned above.'
         }]
       },
 
@@ -1204,7 +1202,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const avatarFrames = [{
       id: 'none',
       url: '',
-      name: '无'
+      name: 'None'
     }, {
       id: 'frame_cat_ear',
       url: 'https://i.postimg.cc/fLDnz5Pn/IMG-5574.gif',
@@ -2339,11 +2337,11 @@ async function uploadImageToImgBB(base64String) {
     // 格式为 data:image/png;base64,iVBORw0KGgo...
     const base64Data = base64String.split(',')[1];
     if (!base64Data) {
-        console.warn("无法从字符串中提取 Base64 数据:", base64String.substring(0, 50) + "...");
+        console.warn("Unable to extract Base64 data from the string:", base64String.substring(0, 50) + "...");
         return base64String; // 格式错误，返回原文
     }
     
-    console.log(`[ImgBB] 开始上传图片... (大小: ${(base64String.length / 1024).toFixed(1)} KB)`);
+    console.log(`[ImgBB] Starting image upload... (Size: ${(base64String.length / 1024).toFixed(1)} KB)`);
 
     try {
         const formData = new FormData();
@@ -2357,52 +2355,52 @@ async function uploadImageToImgBB(base64String) {
         const result = await response.json();
 
         if (result.success && result.data && result.data.url) {
-            console.log("[ImgBB] 上传成功! URL:", result.data.url);
-            return result.data.url; // 成功！返回 URL
+            console.log("[ImgBB] Upload successful! URL:", result.data.url);
+            return result.data.url; // Success! Return URL
         } else {
-            // ImgBB API 返回了错误
-            throw new Error(result.error?.message || 'ImgBB API 返回了未知错误。');
+            // ImgBB API returned an error
+            throw new Error(result.error?.message || 'ImgBB API returned an unknown error.');
         }
     } catch (error) {
-        console.error("[ImgBB] 上传失败:", error);
-        // 抛出错误，让调用此函数的上层逻辑知道上传失败了
-        throw new Error(`ImgBB 上传失败: ${error.message}`);
+        console.error("[ImgBB] Upload failed:", error);
+        // Throw the error to let the calling function know the upload failed
+        throw new Error(`ImgBB Upload failed: ${error.message}`);
     }
 }
         async function uploadFileToCatbox(fileObject) {
-    // 1. 检查功能是否开启
+    // 1. Check if the feature is enabled
     if (!state.apiConfig.catboxEnable || !state.apiConfig.catboxUserHash) {
-        console.log("[Catbox] 功能未开启或未配置 User Hash，跳过上传。");
-        return null; // 功能未开启，返回 null 以便回退
+        console.log("[Catbox] Feature not enabled or User Hash not configured, skipping upload.");
+        return null; // Feature not enabled, return null for fallback
     }
 
     const userHash = state.apiConfig.catboxUserHash;
-    console.log(`[Catbox] 开始上传文件: ${fileObject.name || 'blob.mp3'}... (大小: ${(fileObject.size / 1024 / 1024).toFixed(2)} MB)`);
+    console.log(`[Catbox] Starting file upload: ${fileObject.name || 'blob.mp3'}... (Size: ${(fileObject.size / 1024 / 1024).toFixed(2)} MB)`);
 
     try {
         const formData = new FormData();
         formData.append('reqtype', 'fileupload');
         formData.append('userhash', userHash);
-        formData.append('fileToUpload', fileObject, fileObject.name || 'track.mp3'); // 提供文件名
+        formData.append('fileToUpload', fileObject, fileObject.name || 'track.mp3'); // Provide file name
 
         // ▼▼▼ 【核心修复】 ▼▼▼
-        // 1. 定义 Catbox API URL
+        // 1. Define Catbox API URL
         let apiUrl = 'https://catbox.moe/user/api.php';
 
-        // 2. 获取 CORS 代理设置 (复用 NovelAI 的设置)
+        // 2. Get CORS proxy settings (reuse NovelAI settings)
         const proxySettings = getNovelAISettings(); // This function is around line 4504
         let corsProxy = proxySettings.cors_proxy;
         if (corsProxy === 'custom') {
             corsProxy = proxySettings.custom_proxy_url || '';
         }
 
-        // 3. 如果代理存在, 则使用代理
+        // 3. If proxy exists, use it
         if (corsProxy && corsProxy !== '') {
             // 【重要】Catbox API URL 不需要编码，而 NovelAI 需要，这里我们直接拼接
             apiUrl = corsProxy + apiUrl; 
-            console.log(`[Catbox] 检测到CORS代理，使用代理上传: ${apiUrl}`);
+            console.log(`[Catbox] Detected CORS proxy, using proxy for upload: ${apiUrl}`);
         } else {
-            console.log("[Catbox] 未配置CORS代理，尝试直连... (这很可能会失败)");
+            console.log("[Catbox] No CORS proxy configured, attempting direct connection... (This is likely to fail)");
         }
         // ▲▲▲ 【修复结束】 ▲▲▲
 
@@ -2414,15 +2412,15 @@ async function uploadImageToImgBB(base64String) {
         const responseText = await response.text();
 
         if (response.ok && responseText.startsWith('http')) {
-            console.log("[Catbox] 上传成功! URL:", responseText);
-            return responseText; // 成功！返回 URL
+            console.log("[Catbox] Upload successful! URL:", responseText);
+            return responseText; // Success! Return URL
         } else {
-            // Catbox API 返回了错误文本
-            throw new Error(responseText || 'Catbox API 返回了未知错误。');
+            // Catbox API returned an error text
+            throw new Error(responseText || 'Catbox API returned an unknown error.');
         }
     } catch (error) {
-        console.error("[Catbox] 上传失败:", error);
-        // 抛出错误，让调用此函数的上层逻辑知道上传失败了
+        console.error("[Catbox] Upload failed:", error);
+        // Throw the error to let the calling function know the upload failed
         // 【重要】我们在这里只抛出原始错误，以便上层函数可以捕获并显示它
         throw error;
     }
@@ -3189,8 +3187,8 @@ let selectedQuickReplies = new Set();
             modalFooter.style.flexDirection = 'row'; // 恢复横向布局
             modalFooter.style.justifyContent = 'flex-end'; // 按钮靠右
             modalFooter.innerHTML = `
-              <button id="custom-modal-cancel">取消</button>
-              <button id="custom-modal-confirm" class="confirm-btn">确定</button>
+              <button id="custom-modal-cancel">Cancel</button>
+              <button id="custom-modal-confirm" class="confirm-btn">Confirm</button>
           `;
         }
         // --- 【修复结束】 ---
@@ -3201,8 +3199,8 @@ let selectedQuickReplies = new Set();
         // 此时 cancelBtn 必定存在
         cancelBtn.style.display = 'block';
 
-        confirmBtn.textContent = options.confirmText || '确定';
-        cancelBtn.textContent = options.cancelText || '取消';
+        confirmBtn.textContent = options.confirmText || 'Confirm';
+        cancelBtn.textContent = options.cancelText || 'Cancel';
 
         if (options.confirmButtonClass) {
             confirmBtn.className = `confirm-btn ${options.confirmButtonClass}`; // 重置class并添加自定义class
@@ -3356,8 +3354,8 @@ function showToast(message, type = 'info', duration = 3000) {
       if (modalFooter) {
           modalFooter.style.flexDirection = 'row'; // 恢复默认横向布局
           modalFooter.innerHTML = `
-              <button id="custom-modal-cancel">取消</button>
-              <button id="custom-modal-confirm" class="confirm-btn">确定</button>
+              <button id="custom-modal-cancel">Cancel</button>
+              <button id="custom-modal-confirm" class="confirm-btn">Confirm</button>
           `;
       }
       // --- 【核心修复结束】 ---
@@ -3367,12 +3365,12 @@ function showToast(message, type = 'info', duration = 3000) {
 
       // 此时 confirmBtn 和 cancelBtn 必定存在
       if (cancelBtn) cancelBtn.style.display = 'none';
-      if (confirmBtn) confirmBtn.textContent = '好的';
+      if (confirmBtn) confirmBtn.textContent = 'OK';
 
       if (confirmBtn) {
           confirmBtn.onclick = () => {
             if (cancelBtn) cancelBtn.style.display = 'block'; // 恢复显示，以免影响其他功能
-            confirmBtn.textContent = '确定';
+            confirmBtn.textContent = 'Confirm';
             resolve(true);
             hideCustomModal();
           };
@@ -3443,8 +3441,8 @@ function showCustomPrompt(title, placeholder, initialValue = '', type = 'text', 
           
           // 暴力重置：把按钮塞回去
           modalFooter.innerHTML = `
-            <button id="custom-modal-cancel">取消</button>
-            <button id="custom-modal-confirm" class="confirm-btn">确定</button>
+            <button id="custom-modal-cancel">Cancel</button>
+            <button id="custom-modal-confirm" class="confirm-btn">Confirm</button>
           `;
       }
       // --- 【核心修复结束】 ---
@@ -3454,7 +3452,7 @@ function showCustomPrompt(title, placeholder, initialValue = '', type = 'text', 
 
       // 确保按钮存在后再操作
       if (confirmBtn) {
-          confirmBtn.textContent = '确定'; // 重置可能被修改的文字
+          confirmBtn.textContent = 'Confirm'; // 重置可能被修改的文字
           confirmBtn.className = 'confirm-btn'; // 重置可能被修改的样式
           confirmBtn.style.display = 'block';
           
@@ -3465,7 +3463,7 @@ function showCustomPrompt(title, placeholder, initialValue = '', type = 'text', 
       }
 
       if (cancelBtn) {
-          cancelBtn.textContent = '取消';
+          cancelBtn.textContent = 'Cancel';
           cancelBtn.style.display = 'block';
           
           cancelBtn.onclick = () => {
@@ -3571,7 +3569,7 @@ function showChoiceModal(title, options) {
       // --- 分页逻辑结束 ---
 
       const cancelButton = document.createElement('button');
-      cancelButton.textContent = '取消';
+      cancelButton.textContent = 'Cancel';
       cancelButton.style.marginTop = '15px'; 
       cancelButton.style.borderRadius = '8px';
       cancelButton.style.backgroundColor = '#fff';
@@ -4140,7 +4138,7 @@ function initDatabase(userId) {
     if (!isUpdating) {
       const deleteAction = document.createElement('div');
       deleteAction.className = 'qzone-post-delete-action';
-      deleteAction.innerHTML = '<span>删除</span>';
+      deleteAction.innerHTML = '<span>Delete</span>';
       postContainer.appendChild(postEl);
       postContainer.appendChild(deleteAction);
     }
@@ -7298,7 +7296,7 @@ function showNotification(chatId, messageContent, isTest = false) {
     });
 
     if (npcId) {
-      titleEl.textContent = '编辑 NPC';
+      titleEl.textContent = 'Edit NPC';
       const npc = await db.npcs.get(npcId);
       if (npc) {
         nameInput.value = npc.name;
@@ -8800,7 +8798,7 @@ Promise.all(imageLoadPromises).then(() => {
     const exportBtn = document.getElementById('export-selected-stickers-btn');
     const moveBtn = document.getElementById('move-selected-stickers-btn'); // 新增
 
-    if (delBtn) delBtn.textContent = `删除 (${count})`;
+    if (delBtn) delBtn.textContent = `Delete (${count})`;
     if (exportBtn) exportBtn.textContent = `导出 (${count})`;
     if (moveBtn) moveBtn.textContent = `移动 (${count})`; // 新增
 }
@@ -9271,7 +9269,7 @@ https://xx.com/4.jpg 疑惑`;
     if (msg.type === 'narration') {
     const wrapper = document.createElement('div');
     wrapper.className = 'message-wrapper system-pat'; // 复用系统消息样式(居中灰色)
-    wrapper.dataset.timestamp = msg.timestamp; // 关键：必须有时间戳才能编辑/删除
+    wrapper.dataset.timestamp = msg.timestamp; // 关键：必须有时间戳才能编辑/Delete
     
     const bubble = document.createElement('div');
     bubble.className = 'message-bubble system-bubble';
@@ -10748,7 +10746,7 @@ ${linkedContents}
 
         musicContext = `\n\n# 当前音乐情景
         -   **当前状态**: 你们正在和用户一起听歌。
-        -   **正在播放**: ${currentTrack ? `《${currentTrack.name}》 - ${currentTrack.artist}` : '无'}
+        -   **正在播放**: ${currentTrack ? `《${currentTrack.name}》 - ${currentTrack.artist}` : 'None'}
         -   **可用播放列表**: [${playlistInfo}]
         ${lyricsContext}
         -   **你的任务**: 你可以根据对话内容和氛围，使用 "change_music" 指令切换到播放列表中的任何一首歌，以增强互动体验。
@@ -16671,7 +16669,7 @@ ${longTimeNoSee ? `【重要提示】你们已经很久没聊天了！你【必�
         1.  **【决策依据】**: 你的所有行动都【必须深度结合你的角色设定、核心世界观、以及你们最后的对话摘要】。
         2.  **【内容多样性铁律】**: 你的行动【必须】具有逻辑和多样性。你【绝对不能】发布与下方“内容禁忌”列表或“最近的动态列表”中内容相似或主题重复的动态。
         3.  **【行为多样性指南 (至关重要)】**:
-            - 你的上一次独立行动是：**${chat.lastActionType || '无'}**。
+            - 你的上一次独立行动是：**${chat.lastActionType || 'None'}**。
             - 为了让你的行为看起来更真实，你本次的行动【必须】选择一个与上次【不同类型】的指令。例如，如果上次是发动态(qzone_post)，这次就应该优先考虑评论(qzone_comment)、点赞(qzone_like)或发消息(text)。
         4.  **【行为组合指南 (最高级技巧)】**:
             -   你可以在一次行动中执行【多个不同类型的指令】，同时可以搭配【更新状态】来展现自己，让你的行为更丰富、更主动。
@@ -16718,7 +16716,7 @@ ${longTimeNoSee ? `【重要提示】你们已经很久没聊天了！你【必�
         ${worldBookContent}
         ${chat.longTermMemory && chat.longTermMemory.length > 0 
     ? chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') 
-    : '无'
+    : 'None'
 }
         ${multiLayeredSummaryContext}   
         ${linkedMemoryContext}
@@ -20846,7 +20844,7 @@ async function handlePacketClick(timestamp) {
           }
         });
       }
-      const luckyKingDisplayName = luckyKing.name ? getDisplayNameInGroup(chat, luckyKing.name) : '无';
+      const luckyKingDisplayName = luckyKing.name ? getDisplayNameInGroup(chat, luckyKing.name) : 'None';
       hiddenMessageContent = `[系统提示：用户 (${myDisplayName}) 领取了最后一个红包。红包已被领完，手气王是 ${luckyKingDisplayName}！请对此事件发表评论。]`;
 
     } else {
@@ -22110,13 +22108,13 @@ function loadMoreMemories() {
                     </div>
                     
                     <div style="display: flex; gap: 8px;">
-                        <button class="memory-action-btn edit-memory-btn" data-author-id="${memory.authorChatId}" data-memory-timestamp="${memory.timestamp}" title="编辑">
+                        <button class="memory-action-btn edit-memory-btn" data-author-id="${memory.authorChatId}" data-memory-timestamp="${memory.timestamp}" title="Edit">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
                                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                             </svg>
                         </button>
-                        <button class="memory-action-btn delete-memory-btn" data-author-id="${memory.authorChatId}" data-memory-timestamp="${memory.timestamp}" title="删除">
+                        <button class="memory-action-btn delete-memory-btn" data-author-id="${memory.authorChatId}" data-memory-timestamp="${memory.timestamp}" title="Delete">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px; stroke:#ff3b30;">
                                 <polyline points="3 6 5 6 21 6"></polyline>
                                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -24938,7 +24936,7 @@ case 'narration':
 
   function updateDeleteFrameButton() {
     const btn = document.getElementById('delete-selected-frames-btn');
-    btn.textContent = `删除 (${selectedFrames.size})`;
+    btn.textContent = `Delete (${selectedFrames.size})`;
   }
 
   
@@ -25636,7 +25634,7 @@ case 'narration':
     }
 
 
-    let description = effectiveCardData.description || cardData.description || '无';
+    let description = effectiveCardData.description || cardData.description || 'None';
     description = description
       .replace(/```yaml/g, '').replace(/```/g, '')
       .replace(/<\/?info>/g, '').replace(/<\/?character>/g, '')
@@ -26292,8 +26290,8 @@ ${boardString}
 
       const managementControls = `
                     <div class="product-management-overlay">
-                        <button class="edit-product-btn">编辑</button>
-                        <button class="delete-product-btn">删除</button>
+                        <button class="edit-product-btn">Edit</button>
+                        <button class="delete-product-btn">Delete</button>
                     </div>
                 `;
 
@@ -26428,8 +26426,8 @@ ${boardString}
 
       const managementControls = isProductManagementMode ? `
             <div class="product-management-overlay">
-                <button class="edit-product-btn">编辑</button>
-                <button class="delete-product-btn">删除</button>
+                <button class="edit-product-btn">Edit</button>
+                <button class="delete-product-btn">Delete</button>
             </div>
         ` : '';
 
@@ -27158,7 +27156,7 @@ function updateRuleActionBar() {
     const deleteBtn = document.getElementById('delete-selected-rules-btn');
     
     exportBtn.textContent = `导出 (${count})`;
-    deleteBtn.textContent = `删除 (${count})`;
+    deleteBtn.textContent = `Delete (${count})`;
     
     // 可以在这里加 disable 逻辑
 }
@@ -30488,7 +30486,7 @@ window.editBubbleText = async function(elementId) {
 
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistory_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistory_RAW, activeCharacterId);
@@ -30649,7 +30647,7 @@ ${recentHistoryWithUser}
 
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistory_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistory_RAW, activeCharacterId);
@@ -31079,7 +31077,7 @@ ${recentHistoryWithUser}
     const userNicknameInThisChat = chat.settings.myNickname || userDisplayNameForAI;
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistoryWithUser_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistoryWithUser_RAW, activeCharacterId);
@@ -31686,7 +31684,7 @@ ${historySlice.map(msg => `${msg.role === 'user' ? myNickname : chat.name}: ${St
 
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistory_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistory_RAW, activeCharacterId);
@@ -31893,7 +31891,7 @@ ${recentHistoryWithUser}
 
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistoryWithUser = chat.history.slice(-maxMemory).map(msg => `${msg.role === 'user' ? userDisplayNameForAI : chat.name}: ${String(msg.content).substring(0, 30)}...`).join('\n');
     const worldBookContext = (chat.settings.linkedWorldBookIds || [])
@@ -32179,7 +32177,7 @@ ${recentHistoryWithUser}
 
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistory_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistory_RAW, activeCharacterId);
@@ -32447,7 +32445,7 @@ ${recentHistoryWithUser}
 
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistory_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistory_RAW, activeCharacterId);
@@ -32602,7 +32600,7 @@ ${recentHistoryWithUser}
     const userDisplayNameForAI = (state.qzoneSettings.nickname === '{{user}}' || !state.qzoneSettings.nickname) ? '用户' : state.qzoneSettings.nickname;
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistory_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistory_RAW, activeCharacterId);
@@ -32803,7 +32801,7 @@ ${recentHistoryWithUser}
 
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistory_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistory_RAW, activeCharacterId);
@@ -32981,7 +32979,7 @@ async function handleGenerateSimulatedBilibili() {
     
     // 3. 准备世界书
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
-      chat.longTermMemory.map(mem => `- ${mem.content}`).join('\n') : '无';
+      chat.longTermMemory.map(mem => `- ${mem.content}`).join('\n') : 'None';
 
     const worldBookContext = (chat.settings.linkedWorldBookIds || [])
       .map(bookId => state.worldBooks.find(wb => wb.id === bookId))
@@ -33201,7 +33199,7 @@ function renderCharBilibiliScreen() {
 
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const maxMemory = chat.settings.maxMemory || 10;
     const recentHistory_RAW = chat.history.slice(-maxMemory);
     const filteredHistory = await filterHistoryWithDoNotSendRules(recentHistory_RAW, activeCharacterId);
@@ -33738,7 +33736,7 @@ function updateCharActiveLyric(currentTime) {
     activeCharacterIds.forEach(charId => {
       const c = state.chats[charId];
       if (c) {
-        const longTermMemory = c.longTermMemory && c.longTermMemory.length > 0 ? c.longTermMemory.map(m => m.content).join('; ') : '无';
+        const longTermMemory = c.longTermMemory && c.longTermMemory.length > 0 ? c.longTermMemory.map(m => m.content).join('; ') : 'None';
         const recentHistory = c.history.slice(-10).map(msg =>
           `${msg.role === 'user' ? userNickname : c.name}: ${String(msg.content).substring(0, 30)}...`
         ).join('\n');
@@ -34095,7 +34093,7 @@ ${charactersContext}
       activeCharacterIds.forEach(charId => {
         const c = state.chats[charId];
         if (c) {
-          const longTermMemory = c.longTermMemory && c.longTermMemory.length > 0 ? c.longTermMemory.map(m => m.content).join('; ') : '无';
+          const longTermMemory = c.longTermMemory && c.longTermMemory.length > 0 ? c.longTermMemory.map(m => m.content).join('; ') : 'None';
           const recentHistory = c.history.slice(-10).map(msg => `${msg.role === 'user' ? userNickname : c.name}: ${String(msg.content).substring(0, 30)}...`).join('\n');
           charactersContext += `\n- ${c.name}: ${c.settings.aiPersona.substring(0,50)}... [记忆: ${longTermMemory}] [最近对话: ${recentHistory}]`;
         }
@@ -36337,7 +36335,7 @@ function calculateSkippedStats(obj) {
 
 
       if (!dismissedVersion || compareVersions(notificationVersion, dismissedVersion) > 0) {
-        console.log(`发现新版本通知: ${notificationVersion} (已忽略版本: ${dismissedVersion || '无'})`);
+        console.log(`发现新版本通知: ${notificationVersion} (已忽略版本: ${dismissedVersion || 'None'})`);
         showUpdateNotice(notificationVersion, noticeContent.innerHTML);
       } else {
         console.log(`当前通知版本 (${notificationVersion}) 已被用户忽略或为旧版本，无需显示。`);
@@ -37185,7 +37183,7 @@ ${socialContext}`;
         let playerSecrets = "";
         if (p.role === '狼人') {
           const teammates = werewolfGameState.players.filter(t => t.role === '狼人' && t.id !== p.id && t.isAlive).map(t => t.name).join('、');
-          playerSecrets += `    - 我的狼队友是：${teammates || '无'}\n`;
+          playerSecrets += `    - 我的狼队友是：${teammates || 'None'}\n`;
           const killedPlayer = werewolfGameState.players.find(pl => pl.id === werewolfGameState.nightActions.killedId);
           playerSecrets += `    - 我们昨晚攻击了：${killedPlayer ? killedPlayer.name : '空刀'}\n`;
         }
@@ -39694,7 +39692,7 @@ async function playTtsAudio(bodyElement) {
             <label style="font-size: 0.8em;">款式图片 (可选)</label>
             <div class="avatar-upload">
                 <img class="variation-image-preview" src="${variation.imageUrl || 'https://i.postimg.cc/PqYp5T5M/image.png'}">
-                <button type="button" class="form-button-secondary upload-variation-image-btn" style="margin: 0; padding: 8px 12px;">上传</button>
+                <button type="button" class="form-button-secondary upload-variation-image-btn" style="margin: 0; padding: 8px 12px;">Upload</button>
                 <input type="file" class="variation-image-input" accept="image/*" hidden>
             </div>
         </div>
@@ -39892,7 +39890,7 @@ async function playTtsAudio(bodyElement) {
     const userNickname = state.qzoneSettings.nickname || '我';
     const longTermMemoryContext = chat.longTermMemory && chat.longTermMemory.length > 0 ?
       chat.longTermMemory.map(mem => `- (记录于 ${formatTimeAgo(mem.timestamp)}) ${mem.content}`).join('\n') :
-      '无';
+      'None';
     const recentHistoryContext = chat.history.slice(-10).map(msg =>
       `${msg.role === 'user' ? userNickname : chat.name}: ${String(msg.content).substring(0, 30)}...`
     ).join('\n');
@@ -40846,7 +40844,7 @@ function switchNaiGalleryTab(tabId) {
                     <button class="nai-gallery-download-btn" title="下载">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
                     </button>
-                    <button class="nai-gallery-delete-btn" title="删除">
+                    <button class="nai-gallery-delete-btn" title="Delete">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"></path></svg>
                     </button>
                 </div>
@@ -40927,7 +40925,7 @@ function switchNaiGalleryTab(tabId) {
     const exportBtn = document.getElementById('export-selected-nai-gallery-btn'); // 1. 获取按钮元素
     const count = selectedNaiImages.size;
 
-    if (deleteBtn) deleteBtn.textContent = `删除 (${count})`;
+    if (deleteBtn) deleteBtn.textContent = `Delete (${count})`;
     if (downloadBtn) downloadBtn.textContent = `下载 (${count})`;
 
     // 2. 添加导出按钮逻辑
@@ -40938,7 +40936,7 @@ function switchNaiGalleryTab(tabId) {
     }
 
     if (uploadBtn) { 
-      uploadBtn.textContent = `上传 (${count})`;
+      uploadBtn.textContent = `Upload (${count})`;
       const shouldShowUpload = (activeNaiGalleryTab === 'local' && state.apiConfig.imgbbEnable && state.apiConfig.imgbbApiKey);
       uploadBtn.style.display = shouldShowUpload ? 'block' : 'none';
     }
@@ -41646,10 +41644,10 @@ async function renderQuickReplyList(rerenderTabs = true) {
             
             <span class="quick-reply-text" data-text="${escapeHTML(reply.text)}">${escapeHTML(reply.text)}</span>
             <div class="quick-reply-actions">
-                <button class="quick-reply-edit-btn" data-id="${reply.id}" title="编辑">
+                <button class="quick-reply-edit-btn" data-id="${reply.id}" title="Edit">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                 </button>
-                <button class="quick-reply-delete-btn" data-id="${reply.id}" title="删除">
+                <button class="quick-reply-delete-btn" data-id="${reply.id}" title="Delete">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                 </button>
             </div>
@@ -41735,7 +41733,7 @@ function toggleQuickReplySelection(id) {
 function updateQuickReplyActionBar() {
     const count = selectedQuickReplies.size;
     document.getElementById('move-selected-quick-replies-btn').textContent = `移动 (${count})`;
-    document.getElementById('delete-selected-quick-replies-btn').textContent = `删除 (${count})`;
+    document.getElementById('delete-selected-quick-replies-btn').textContent = `Delete (${count})`;
 }
 
 // 全选
@@ -42510,7 +42508,7 @@ async function uploadToGitHub(isSilent = false) {
                 }
             } catch (e) { console.warn(`分片 #${partIndex} 获取SHA失败(可能是新文件)，继续上传`, e); }
 
-            // --- 步骤 B: 上传 (带重试) ---
+            // --- 步骤 B: Upload (带重试) ---
             let retryCount = 0;
             const maxRetries = 3;
             let success = false;
@@ -44593,7 +44591,7 @@ async function openAuctionGiftSelector(item, price) {
 
     // 添加一个简单的取消按钮
     const cancelBtn = document.createElement('button');
-    cancelBtn.textContent = '取消';
+    cancelBtn.textContent = 'Cancel';
     cancelBtn.style.color = '#666';
     cancelBtn.onclick = () => modal.classList.remove('visible');
     footerEl.appendChild(cancelBtn);
@@ -45309,10 +45307,10 @@ async function openAuthorManager() {
                 <p style="margin: 0; font-size: 13px; color: #8E8E93; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5;">${author.style}</p>
             </div>
             <div class="gr-author-actions">
-                <button class="gr-icon-btn" onclick="openAuthorEditor(${author.id})" title="编辑">
+                <button class="gr-icon-btn" onclick="openAuthorEditor(${author.id})" title="Edit">
                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                 </button>
-                <button class="gr-icon-btn" style="color:#ff3b30;" onclick="deleteAuthor(${author.id})" title="删除">
+                <button class="gr-icon-btn" style="color:#ff3b30;" onclick="deleteAuthor(${author.id})" title="Delete">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                 </button>
             </div>
@@ -46113,7 +46111,7 @@ function handleEmailSelection(element, id) {
 function updateMailDeleteButton() {
     const btn = document.getElementById('mail-delete-selected-btn');
     const count = mailState.selectedEmails.size;
-    btn.textContent = count > 0 ? `删除 (${count})` : '删除';
+    btn.textContent = count > 0 ? `Delete (${count})` : 'Delete';
     btn.disabled = count === 0;
 }
 async function executeBatchDeleteEmails() {
@@ -46123,7 +46121,7 @@ async function executeBatchDeleteEmails() {
     const confirmed = await showCustomConfirm(
         '删除邮件', 
         `确定要删除这 ${count} 封邮件吗？此操作无法撤销。`,
-        { confirmButtonClass: 'btn-danger', confirmText: '删除' }
+        { confirmButtonClass: 'btn-danger', confirmText: 'Delete' }
     );
 
     if (confirmed) {
@@ -46231,7 +46229,7 @@ function toggleEmailEditMode() {
         
     } else {
         // 退出编辑模式
-        btn.innerHTML = '编辑'; // 恢复文字
+        btn.innerHTML = 'Edit'; // 恢复文字
         btn.style.color = 'currentColor';
         btn.style.fontWeight = 'normal';
         
@@ -47377,7 +47375,7 @@ async function handleGenerateSimulatedReddit() {
     stickerActionBar.id = 'sticker-action-bar';
     stickerActionBar.innerHTML = `
        <input type="checkbox" id="select-all-stickers-checkbox" style="margin-right: 10px;">
-      <button id="delete-selected-stickers-btn" class="form-button-secondary">删除 (0)</button>
+      <button id="delete-selected-stickers-btn" class="form-button-secondary">Delete (0)</button>
    `;
     document.getElementById('sticker-panel').appendChild(stickerActionBar);
    const exportStickersBtn = document.createElement('button');
@@ -50486,7 +50484,7 @@ const tempProxyUrl = document.getElementById('proxy-url').value.trim();
         favoritesList.style.paddingBottom = '80px';
       } else {
 
-        favoritesEditBtn.textContent = '编辑';
+        favoritesEditBtn.textContent = 'Edit';
         favoritesActionBar.style.display = 'none';
         mainBottomNav.style.display = 'flex';
         favoritesList.style.paddingBottom = '';
@@ -50494,7 +50492,7 @@ const tempProxyUrl = document.getElementById('proxy-url').value.trim();
 
         selectedFavorites.clear();
         document.querySelectorAll('.favorite-item-card.selected').forEach(card => card.classList.remove('selected'));
-        document.getElementById('favorites-delete-selected-btn').textContent = `删除 (0)`;
+        document.getElementById('favorites-delete-selected-btn').textContent = `Delete (0)`;
       }
     });
 
@@ -50530,7 +50528,7 @@ const tempProxyUrl = document.getElementById('proxy-url').value.trim();
       }
 
 
-      document.getElementById('favorites-delete-selected-btn').textContent = `删除 (${selectedFavorites.size})`;
+      document.getElementById('favorites-delete-selected-btn').textContent = `Delete (${selectedFavorites.size})`;
     });
 
 
@@ -51624,7 +51622,7 @@ const tempProxyUrl = document.getElementById('proxy-url').value.trim();
                 break;
               case 'sticker':
 
-                originalContentText = `[表情] 含义: "${recalled.originalMeaning || '(无)'}" \n URL: ${recalled.originalContent}`;
+                originalContentText = `[表情] 含义: "${recalled.originalMeaning || '(None)'}" \n URL: ${recalled.originalContent}`;
                 break;
               case 'transfer':
                 originalContentText = `一条[转账]消息已被撤回。`;
@@ -51947,7 +51945,7 @@ const tempProxyUrl = document.getElementById('proxy-url').value.trim();
 
         selectedProducts.clear();
         document.querySelectorAll('.product-item.selected').forEach(item => item.classList.remove('selected'));
-        document.getElementById('delete-selected-products-btn').textContent = `删除 (0)`;
+        document.getElementById('delete-selected-products-btn').textContent = `Delete (0)`;
         document.getElementById('select-all-products-checkbox').checked = false;
       }
 
@@ -52002,7 +52000,7 @@ const tempProxyUrl = document.getElementById('proxy-url').value.trim();
         } else {
           selectedProducts.add(productId);
         }
-        document.getElementById('delete-selected-products-btn').textContent = `删除 (${selectedProducts.size})`;
+        document.getElementById('delete-selected-products-btn').textContent = `Delete (${selectedProducts.size})`;
         return;
       }
 
@@ -53347,7 +53345,7 @@ const tempProxyUrl = document.getElementById('proxy-url').value.trim();
           selectedProducts.delete(productId);
         }
       });
-      document.getElementById('delete-selected-products-btn').textContent = `删除 (${selectedProducts.size})`;
+      document.getElementById('delete-selected-products-btn').textContent = `Delete (${selectedProducts.size})`;
     });
 
 
