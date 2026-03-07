@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -38,12 +38,12 @@
         <div id="lock-screen-content">
             <div class="lock-icon">🔓</div>
             <div class="lock-time-container">
-                <div id="lock-date">1月1日 星期一</div>
+                <div id="lock-date">January 1, Monday</div>
                 <div id="lock-time">12:00</div>
             </div>
             
             <div id="lock-password-area" style="display: none;">
-                <div class="lock-instruction">输入密码</div>
+                <div class="lock-instruction">Enter Password</div>
                 <div class="lock-dots">
                     <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
                 </div>
@@ -61,7 +61,7 @@
                     <div class="key" data-num="0">0</div>
                     <div class="key delete" data-action="delete">⌫</div>
                 </div>
-                <div class="lock-cancel-btn">取消</div>
+                <div class="lock-cancel-btn">Cancel</div>
             </div>
             
             <div id="lock-swipe-area">
@@ -92,10 +92,10 @@
                 <div class="profile-info">
                   <p id="profile-username" class="editable-text">@ insonneve 🪦</p>
                   <p id="profile-sub-username" class="editable-text">@ insonneve</p>
-                  <p id="profile-bio" class="editable-text">你好像过得很好 迫不及待的抹去我存在的痕迹</p>
+                  <p id="profile-bio" class="editable-text">You seem to be doing well, can't wait to erase my traces of existence</p>
                   <p id="profile-location" class="editable-text"> <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5-2.5-1.12 2.5-2.5 2.5z"></path>
-                    </svg> <span>北海道</span> </p>
+                    </svg> <span>Hokkaido</span> </p>
                 </div>
               </div>
               <div id="desktop-layout">
@@ -111,13 +111,13 @@
                     <div class="icon-bg-desktop"><img id="icon-img-qq" src="https://i.postimg.cc/MTC3Tkw8/IMG-6436.jpg" alt="QQ"></div> <span class="label"data-lang-key="homeAppQQ">QQ</span>
                   </div>
                   <div class="desktop-app-icon" onclick="showScreen('world-book-screen')">
-                    <div class="icon-bg-desktop"><img id="icon-img-world-book" src="https://i.postimg.cc/HWf1JKzn/IMG-6435.jpg" alt="世界书"></div> <span class="label"data-lang-key="homeAppWorldBook">世界书</span>
+                    <div class="icon-bg-desktop"><img id="icon-img-world-book" src="https://i.postimg.cc/HWf1JKzn/IMG-6435.jpg" alt="World Book"></div> <span class="label"data-lang-key="homeAppWorldBook">World Book</span>
                   </div>
                   <div class="desktop-app-icon" onclick="showScreen('wallpaper-screen')">
-                    <div class="icon-bg-desktop"><img id="icon-img-wallpaper" src="https://i.postimg.cc/T1j03pQr/IMG-6440.jpg" alt="外观设置"></div> <span class="label"data-lang-key="homeAppAppearance">外观设置</span>
+                    <div class="icon-bg-desktop"><img id="icon-img-wallpaper" src="https://i.postimg.cc/T1j03pQr/IMG-6440.jpg" alt="Appearance Settings"></div> <span class="label"data-lang-key="homeAppAppearance">Appearance Settings</span>
                   </div>
                   <div class="desktop-app-icon" onclick="openRenderingRulesScreen()">
-                    <div class="icon-bg-desktop"><img id="icon-img-renderer" src="https://s3plus.meituan.net/opapisdk/op_ticket_885190757_1756312261242_qdqqd_g0eriz.jpeg" alt="渲染器"></div> <span class="label"data-lang-key="homeAppRenderer">渲染器</span>
+                    <div class="icon-bg-desktop"><img id="icon-img-renderer" src="https://s3plus.meituan.net/opapisdk/op_ticket_885190757_1756312261242_qdqqd_g0eriz.jpeg" alt="Renderer"></div> <span class="label"data-lang-key="homeAppRenderer">Renderer</span>
                   </div>
                 </div>
               </div>
@@ -133,42 +133,42 @@
             </div>
             <div id="page-2-app-container">
               <div class="left-column-stack">
-        <!-- 原来的大组件 -->
+        <!-- Original large component. -->
         <div class="large-widget" onclick="handleWidgetImageChange('large-widget-img')"> 
             <img class="large-widget-img" id="large-widget-img" src="https://i.imgur.com/Bv63o3h.jpg" alt="Colorful Widget"> 
         </div>
         
-        <!-- 新增：左侧 App 网格 -->
+        <!-- New: Left-side app grid. -->
         <div class="left-app-grid">
             <!-- 支付宝图标 -->
             <div class="desktop-app-icon" onclick="openAlipayScreen()">
     <div class="icon-bg-desktop">
-        <img id="icon-img-alipay" src="https://i.postimg.cc/SK31X0Bb/IMG_2231.png" alt="支付宝">
+        <img id="icon-img-alipay" src="https://i.postimg.cc/SK31X0Bb/IMG_2231.png" alt="Alipay">
     </div> 
-    <span class="label">支付宝</span>
+    <span class="label">Alipay</span>
 </div>
 
 <div class="desktop-app-icon" onclick="openAuctionScreen()">
     <div class="icon-bg-desktop"> 
         <img id="icon-img-auction" 
              src="https://i.postimg.cc/Hs7BLh76/alipay.png" 
-             alt="黑市">
+             alt="Black Market">
     </div>
-    <span class="label">黑市</span>
+    <span class="label">Black Market</span>
 </div>
 <div class="desktop-app-icon" onclick="openGreenRiverScreen()">
     <div class="icon-bg-desktop"> 
         <img id="icon-img-green-river" 
              src="https://i.postimg.cc/0j55Pj1L/green-river-icon.png" 
-             alt="绿江">
+             alt="Green River">
     </div>
-    <span class="label">绿江</span>
+    <span class="label">Green River</span>
 </div>
 <div class="desktop-app-icon" onclick="openEmailApp()">
     <div class="icon-bg-desktop"> 
         <img id="icon-img-mail" src="https://i.postimg.cc/PfR7f37x/mail.png" alt="Mail">
     </div>
-    <span class="label">邮箱</span>
+    <span class="label">Mail</span>
 </div>
             <!-- 未来可以在这里加更多 App -->
         </div>
@@ -178,21 +178,21 @@
     <div class="app-subgrid">
         <div class="small-widget" onclick="openPresetScreen()">
             <div class="small-widget-icon-wrapper"> 
-                <img class="small-widget-img" id="icon-img-preset" src="https://s3plus.meituan.net/opapisdk/op_ticket_885190757_1758510900942_qdqqd_djw0z2.jpeg" alt="预设"> 
+                <img class="small-widget-img" id="icon-img-preset" src="https://s3plus.meituan.net/opapisdk/op_ticket_885190757_1758510900942_qdqqd_djw0z2.jpeg" alt="Preset"> 
             </div> 
-            <span class="small-widget-label" data-lang-key="homeAppPreset">预设</span>
+            <span class="small-widget-label" data-lang-key="homeAppPreset">Preset</span>
         </div>
         <div class="small-widget" onclick="showScreen('tutorial-screen')">
             <div class="small-widget-icon-wrapper"> 
-                <img class="small-widget-img" id="icon-img-tutorial" src="https://i.postimg.cc/d10GjC4g/IMG-7302.jpg" alt="教程"> 
+                <img class="small-widget-img" id="icon-img-tutorial" src="https://i.postimg.cc/d10GjC4g/IMG-7302.jpg" alt="Tutorial"> 
             </div> 
-            <span class="small-widget-label" data-lang-key="homeAppTutorial">教程</span>
+            <span class="small-widget-label" data-lang-key="homeAppTutorial">Tutorial</span>
         </div>
         <div class="small-widget" onclick="openWerewolfLobby('global')">
             <div class="small-widget-icon-wrapper"> 
-                <img class="small-widget-img" id="icon-img-werewolf" src="https://i.postimg.cc/k401K5g7/IMG-7304.jpg" alt="狼人杀"> 
+                <img class="small-widget-img" id="icon-img-werewolf" src="https://i.postimg.cc/k401K5g7/IMG-7304.jpg" alt="Werewolf"> 
             </div> 
-            <span class="small-widget-label" data-lang-key="homeAppWerewolf">狼人杀</span>
+            <span class="small-widget-label" data-lang-key="homeAppWerewolf">Werewolf</span>
         </div>
         <div class="small-widget" onclick="showScreen('x-social-screen')">
             <div class="small-widget-icon-wrapper"> 
@@ -226,21 +226,21 @@
       </div>
       <div id="desktop-dock">
         <div class="desktop-app-icon" onclick="showScreen('api-settings-screen')">
-          <div class="icon-bg-desktop"><img id="icon-img-api-settings" src="https://i.postimg.cc/MK8rJ8t7/IMG-6438.jpg" alt="API设置"></div> <span class="label"data-lang-key="homeAppApiSettings">API设置</span>
+          <div class="icon-bg-desktop"><img id="icon-img-api-settings" src="https://i.postimg.cc/MK8rJ8t7/IMG-6438.jpg" alt="API Settings"></div> <span class="label"data-lang-key="homeAppApiSettings">API Settings</span>
         </div>
         <div class="desktop-app-icon" onclick="showScreen('font-settings-screen')">
-          <div class="icon-bg-desktop"><img id="icon-img-font" src="https://i.postimg.cc/pXxk1JXk/IMG-6442.jpg" alt="字体"></div> <span class="label"data-lang-key="homeAppFont">字体</span>
+          <div class="icon-bg-desktop"><img id="icon-img-font" src="https://i.postimg.cc/pXxk1JXk/IMG-6442.jpg" alt="Font"></div> <span class="label"data-lang-key="homeAppFont">Font</span>
         </div>
         <div class="desktop-app-icon" onclick="openCharacterSelector()">
           <div class="icon-bg-desktop"><img id="icon-img-char-phone" src="https://i.postimg.cc/pXj9h20L/IMG-7275.jpg" alt="Cphone"></div> <span class="label"data-lang-key="homeAppCPhone">Cphone</span>
         </div>
         <div class="desktop-app-icon" onclick="showScreen('douban-screen')">
-          <div class="icon-bg-desktop"><img id="icon-img-douban" src="https://i.postimg.cc/Pq2xJN1g/IMG-7301.jpg" alt="豆瓣"></div> <span class="label"data-lang-key="homeAppDouban">豆瓣</span>
+          <div class="icon-bg-desktop"><img id="icon-img-douban" src="https://i.postimg.cc/Pq2xJN1g/IMG-7301.jpg" alt="Douban"></div> <span class="label"data-lang-key="homeAppDouban">Douban</span>
         </div>
       </div>
     </div>
     <div id="character-selection-screen" class="screen">
-      <div class="header"> <span class="back-btn" onclick="showScreen('home-screen')">‹</span> <span data-lang-key="cphoneTitleSelect">选择一部手机</span> <span style="width: 30px;"></span> </div>
+      <div class="header"> <span class="back-btn" onclick="showScreen('home-screen')">‹</span> <span data-lang-key="cphoneTitleSelect">Choose a mobile phone</span> <span style="width: 30px;"></span> </div>
       <div id="character-grid" class="list-container"> </div>
     </div>
     <div id="character-phone-screen" class="screen">
@@ -277,13 +277,13 @@
                         <div class="icon-bg"><img id="cphone-icon-img-qq" src=""></div><span class="label">QQ</span>
                     </div>
                     <div class="app-icon small" onclick="openCharApp('album')">
-                        <div class="icon-bg"><img id="cphone-icon-img-album" src=""></div><span class="label" data-lang-key="cphoneAppAlbum">相册</span>
+                        <div class="icon-bg"><img id="cphone-icon-img-album" src=""></div><span class="label" data-lang-key="cphoneAppAlbum">Album</span>
                     </div>
                     <div class="app-icon small" onclick="openCharApp('browser')">
-                        <div class="icon-bg"><img id="cphone-icon-img-browser" src=""></div><span class="label" data-lang-key="cphoneAppBrowser">浏览器</span>
+                        <div class="icon-bg"><img id="cphone-icon-img-browser" src=""></div><span class="label" data-lang-key="cphoneAppBrowser">Browser</span>
                     </div>
                     <div class="app-icon small" onclick="openCharApp('taobao')">
-                        <div class="icon-bg"><img id="cphone-icon-img-taobao" src=""></div><span class="label" data-lang-key="cphoneAppTaobao">淘宝</span>
+                        <div class="icon-bg"><img id="cphone-icon-img-taobao" src=""></div><span class="label" data-lang-key="cphoneAppTaobao">Taobao</span>
                     </div>
                 </div>
 
@@ -310,16 +310,16 @@
 
                 <div class="cphone-fixed-app-grid">
                      <div class="app-icon small" onclick="openCharApp('memo')">
-                        <div class="icon-bg"><img id="cphone-icon-img-memo" src=""></div><span class="label"data-lang-key="cphoneAppMemo">备忘录</span>
+                        <div class="icon-bg"><img id="cphone-icon-img-memo" src=""></div><span class="label"data-lang-key="cphoneAppMemo">Memo</span>
                     </div>
                     <div class="app-icon small" onclick="openCharApp('diary')">
-                        <div class="icon-bg"><img id="cphone-icon-img-diary" src=""></div><span class="label"data-lang-key="cphoneAppDiary">日记</span>
+                        <div class="icon-bg"><img id="cphone-icon-img-diary" src=""></div><span class="label"data-lang-key="cphoneAppDiary">Diary</span>
                     </div>
                     <div class="app-icon small" onclick="openCharApp('amap')">
-                        <div class="icon-bg"><img id="cphone-icon-img-amap" src=""></div><span class="label"data-lang-key="cphoneAppAmap">高德地图</span>
+                        <div class="icon-bg"><img id="cphone-icon-img-amap" src=""></div><span class="label"data-lang-key="cphoneAppAmap">Amap</span>
                     </div>
                     <div class="app-icon small" onclick="openCharApp('usage')">
-                        <div class="icon-bg"><img id="cphone-icon-img-usage" src=""></div><span class="label"data-lang-key="cphoneAppUsage">APP记录</span>
+                        <div class="icon-bg"><img id="cphone-icon-img-usage" src=""></div><span class="label"data-lang-key="cphoneAppUsage">App Usage</span>
                     </div>
                 </div>
             </div>
@@ -330,25 +330,25 @@
             <div class="cphone-dock glass">
                 <div class="app-icon" onclick="openCharApp('music')">
                     <div class="icon-bg"><img id="cphone-icon-img-music" src=""></div>
-                    <span class="label" data-lang-key="cphoneAppMusic">音乐</span>
+                    <span class="label" data-lang-key="cphoneAppMusic">Music</span>
                 </div>
                 <div class="app-icon" onclick="openCharApp('bilibili')">
                     <div class="icon-bg" style="background-color: #FB7299;"><img id="cphone-icon-img-bilibili" src="https://i.postimg.cc/Wz5gV0jB/bilibili-icon.png" style="border-radius:0;"></div>
-                    <span class="label">Bilibili</span>
+                    <span class="label" data-lang-key="cphoneAppBilibili">Bilibili</span>
                 </div>
                 <div class="app-icon" onclick="openCharApp('reddit')">
                     <div class="icon-bg"><img id="cphone-icon-img-reddit" src=""></div>
-                    <span class="label">Reddit</span>
+                    <span class="label" data-lang-key="cphoneAppReddit">Reddit</span>
                 </div>
                 <div class="app-icon" onclick="switchToMyPhone()">
                     <div class="icon-bg"><img id="cphone-icon-img-ephone" src=""></div>
-                    <span class="label">Ephone</span>
+                    <span class="label" data-lang-key="cphoneAppEphone">Ephone</span>
                 </div>
             </div>
         </div>
       </div> 
       <div id="char-amap-screen" class="char-screen">
-        <div class="header"> <span class="back-btn" onclick="switchToCharHomeScreen()">‹</span> <span>足迹</span>
+        <div class="header"> <span class="back-btn" onclick="switchToCharHomeScreen()">‹</span> <span data-lang-key="cphoneAppAmap">Amap</span>
           <div class="header-actions"> <span class="action-btn" id="regenerate-char-amap-btn" title="重新生成足迹"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4"></path>
                 <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path>
@@ -357,7 +357,7 @@
         <div id="char-amap-list" class="list-container"> </div>
       </div>
       <div id="char-qq-screen" class="char-screen">
-        <div class="header"> <span class="back-btn" onclick="switchToCharHomeScreen()">‹</span> <span>QQ</span>
+        <div class="header"> <span class="back-btn" onclick="switchToCharHomeScreen()">‹</span> <span data-lang-key="cphoneAppQQ">QQ</span>
           <div class="header-actions"> <span class="action-btn" id="regenerate-char-qq-btn" title="重新生成"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4"></path>
                 <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path>
@@ -630,18 +630,18 @@
         <!-- 语言设置 -->
         <div class="settings-section">
             <div class="settings-item">
-                <label for="language-select" data-lang-key="languageLabel">语言</label>
+                <label for="language-select" data-lang-key="languageLabel">Language</label>
                 <div class="settings-right">
                     <select id="language-select" class="settings-select">
-                        <option value="zh-CN">简体中文</option>
                         <option value="en">English</option>
+                        <option value="vi-VN">Tiếng Việt</option>
                     </select>
                 </div>
             </div>
         </div>
 
         <!-- API 预设 -->
-        <div class="settings-header" data-lang-key="apiPresetManagement">配置预设</div>
+        <div class="settings-header" data-lang-key="apiPresetManagement">API Preset Management</div>
         <div class="settings-section">
             <div class="settings-item">
                  <!-- 下拉框容器：flex-grow 占满左侧空间，内部左对齐 -->
@@ -653,8 +653,8 @@
                  
                  <!-- 按钮组：固定在右侧 -->
                  <div class="settings-right" style="flex-grow: 0; width: auto; margin-left: 10px;">
-                     <button id="save-api-preset-btn" class="settings-mini-btn">保存</button>
-                     <button id="delete-api-preset-btn" class="settings-mini-btn">删除</button>
+                     <button id="save-api-preset-btn" class="settings-mini-btn" data-lang-key="save">Save</button>
+                     <button id="delete-api-preset-btn" class="settings-mini-btn" data-lang-key="delete">Delete</button>
                  </div>
             </div>
         </div>
@@ -2264,38 +2264,38 @@
                 <label>语音语言/方言</label>
                 <div class="settings-right">
                   <select id="ai-voice-lang-select" class="settings-select" style="width: 100%; text-align: right;">
-                    <option value=""> 自动识别 (Auto)</option>
+                    <option value=""> Auto Detect (Auto)</option>
                     <hr disabled>
-                    <option value="zh-CN">🇨🇳 国语/普通话 (Chinese)</option>
-                    <option value="zh-HK">🇭🇰 粤语/广东话 (Cantonese)</option>
-                    <option value="en-US">🇺🇸 英语 (English)</option>
-                    <option value="ja-JP">🇯🇵 日语 (Japanese)</option>
-                    <option value="ko-KR">🇰🇷 韩语 (Korean)</option>
+                    <option value="zh-CN">🇨🇳 Chinese</option>
+                    <option value="zh-HK">🇭🇰 Cantonese</option>
+                    <option value="en-US">🇺🇸 English</option>
+                    <option value="ja-JP">🇯🇵 Japanese</option>
+                    <option value="ko-KR">🇰🇷 Korean</option>
                     <hr disabled>
-                    <option value="de-DE">🇩🇪 德语 (German)</option>
-                    <option value="fr-FR">🇫🇷 法语 (French)</option>
-                    <option value="es-ES">🇪🇸 西班牙语 (Spanish)</option>
-                    <option value="it-IT">🇮🇹 意大利语 (Italian)</option>
-                    <option value="ru-RU">🇷🇺 俄语 (Russian)</option>
-                    <option value="pt-BR">🇧🇷 葡萄牙语 (Portuguese)</option>
-                    <option value="nl-NL">🇳🇱 荷兰语 (Dutch)</option>
-                    <option value="pl-PL">🇵🇱 波兰语 (Polish)</option>
-                    <option value="sv-SE">🇸🇪 瑞典语 (Swedish)</option>
+                    <option value="de-DE">🇩🇪 German</option>
+                    <option value="fr-FR">🇫🇷 French</option>
+                    <option value="es-ES">🇪🇸 Spanish</option>
+                    <option value="it-IT">🇮🇹 Italian</option>
+                    <option value="ru-RU">🇷🇺 Russian</option>
+                    <option value="pt-BR">🇧🇷 Portuguese</option>
+                    <option value="nl-NL">🇳🇱 Dutch</option>
+                    <option value="pl-PL">🇵🇱 Polish</option>
+                    <option value="sv-SE">🇸🇪 Swedish</option>
                     <hr disabled>
-                    <option value="tr-TR">🇹🇷 土耳其语 (Turkish)</option>
-                    <option value="id-ID">🇮🇩 印尼语 (Indonesian)</option>
-                    <option value="ms-MY">🇲🇾 马来语 (Malay)</option>
-                    <option value="vi-VN">🇻🇳 越南语 (Vietnamese)</option>
-                    <option value="th-TH">🇹🇭 泰语 (Thai)</option>
-                    <option value="hi-IN">🇮🇳 印地语 (Hindi)</option>
-                    <option value="ar-SA">🇸🇦 阿拉伯语 (Arabic)</option>
+                    <option value="tr-TR">🇹🇷 Turkish</option>
+                    <option value="id-ID">🇮🇩 Indonesian</option>
+                    <option value="ms-MY">🇲🇾 Malay</option>
+                    <option value="vi-VN">🇻🇳 Vietnamese</option>
+                    <option value="th-TH">🇹🇭 Thai</option>
+                    <option value="hi-IN">🇮🇳 Hindi</option>
+                    <option value="ar-SA">🇸🇦 Arabic</option>
                   </select>
                 </div>
              </div>
   <div class="settings-item" id="synth-music-group">
     <div>
-        <label>启用乐谱合成</label>
-        <div class="settings-desc">允许角色发送乐谱并自动演奏</div>
+        <label>Enable sheet music synthesis</label>
+        <div class="settings-desc">Allow characters to send sheet music and automatically play it</div>
     </div>
     <label class="toggle-switch">
         <input type="checkbox" id="enable-synth-music-switch">
@@ -2304,8 +2304,8 @@
 </div>
 <div class="settings-item" id="narrator-mode-group" style="display: flex; justify-content: space-between; align-items: center;">
     <div style="flex: 1; padding-right: 10px;">
-        <label style="margin-bottom: 2px;">启用旁白模式</label>
-        <div class="settings-desc">AI每轮回复都会附带环境或心理描写 (灰色系统字)</div>
+        <label style="margin-bottom: 2px;">Enable narrator mode</label>
+        <div class="settings-desc">AI will include environmental or psychological descriptions in each response (gray system text)</div>
     </div>
     <label class="toggle-switch" style="margin: 0;"> 
         <input type="checkbox" id="narrator-mode-toggle"> 
@@ -2314,8 +2314,8 @@
 </div>
 <div class="settings-item" id="todo-list-setting-group">
     <div style="flex: 1; padding-right: 10px;">
-        <label style="margin-bottom: 2px;">启用待办事项同步</label>
-        <div class="settings-desc">开启后，AI将读取【今日】及【未完成】的待办事项。</div>
+        <label style="margin-bottom: 2px;">Enable to-do list synchronization</label>
+        <div class="settings-desc">When enabled, AI will read today's and incomplete to-do items</div>
     </div>
     <label class="toggle-switch" style="margin: 0;"> 
         <input type="checkbox" id="enable-todo-list-switch"> 
@@ -2326,63 +2326,63 @@
              <div id="offline-mode-group">
                  <div class="settings-item">
                      <div>
-                        <label>线下模式 (描写模式)</label>
-                        <div class="settings-desc">AI将输出包含动作/心理的描写文本</div>
+                        <label>Offline Mode (Narration Mode)</label>
+                        <div class="settings-desc">AI will output text containing actions/psychological descriptions</div>
                      </div>
                      <label class="toggle-switch"> <input type="checkbox" id="offline-mode-toggle"> <span class="slider"></span> </label>
                  </div>
                  <div id="offline-mode-options" style="display: none; padding: 0 16px 16px 16px;">
                      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                        <span style="font-size:13px; color:#666;">字数范围:</span>
+                        <span style="font-size:13px; color:#666;">Word Count Range:</span>
                         <input type="number" id="offline-min-length-input" class="settings-num-input" value="100">
                         <span>-</span>
                         <input type="number" id="offline-max-length-input" class="settings-num-input" value="300">
                      </div>
-                     <label style="font-size:13px; color:#666;">文风预设:</label>
+                     <label style="font-size:13px; color:#666;">Style Preset:</label>
                      <select id="offline-preset-select" class="settings-select" style="width:100%; margin-top:5px;"></select>
                  </div>
              </div>
 
-             <!-- 时间感知 -->
+             <!-- Time Perception -->
              <div class="settings-item" id="time-perception-group">
-                 <label>时间感知</label>
+                 <label>Time Perception</label>
                  <label class="toggle-switch"> <input type="checkbox" id="time-perception-toggle"> <span class="slider"></span> </label>
              </div>
              <div class="settings-item-block" id="time-zone-group" style="display: none;">
-                 <label>时区设置</label>
+                 <label>Time Zone Settings</label>
                  <div style="margin-top: 10px; width: 100%;">
-                     <input type="search" id="time-zone-search-input" placeholder="搜索时区..." class="settings-textarea" style="height: 36px; padding: 8px; margin-bottom: 8px;">
+                     <input type="search" id="time-zone-search-input" placeholder="Search time zones..." class="settings-textarea" style="height: 36px; padding: 8px; margin-bottom: 8px;">
                      <select id="time-zone-select" class="settings-select" style="width: 100%; padding: 10px; background-color: #f5f5f7;"></select>
                  </div>
              </div>
              
-             <!-- NAI设置 (单聊/群聊复用ID，JS控制) -->
+             <!-- NAI Settings (Single/Group Chat Reuse ID, JS Controlled) -->
              <div class="settings-item-block" id="nai-character-settings-group" style="display: none;">
-                <label>NAI 出图设置 (角色专属)</label>
+                <label>NAI Image Settings (Character Exclusive)</label>
                 <div style="margin-top: 10px;">
-                    <button id="character-nai-prompts-btn" class="settings-full-btn">配置专属提示词</button>
+                    <button id="character-nai-prompts-btn" class="settings-full-btn">Configure Exclusive Prompts</button>
                 </div>
              </div>
              <div class="settings-item-block" id="group-nai-settings-group" style="display: none;">
-                <label>NAI 出图设置 (群聊专属)</label>
+                <label>NAI Image Settings (Group Exclusive)</label>
                 <div style="margin-top: 10px;">
-                    <button id="group-character-nai-prompts-btn" class="settings-full-btn">配置专属提示词</button>
+                    <button id="group-character-nai-prompts-btn" class="settings-full-btn">Configure Exclusive Prompts</button>
                 </div>
              </div>
         </div>
 
-        <!-- 第五组：外观与视觉 -->
+        <!-- Fifth Group: Appearance and Visuals -->
         <div class="settings-section">
             <div class="settings-item">
-                 <label>聊天背景</label>
-                 <!-- 增加 full-width 类以保持右对齐，内部使用 avatar-btn-group 保持间距一致 -->
+                 <label>Chat Background</label>
+                 <!-- Add full-width class to maintain right alignment, use avatar-btn-group internally to maintain spacing -->
                  <div class="settings-right full-width">
                      <div class="avatar-btn-group" style="justify-content: flex-end; width: 100%;">
-                         <!-- 升级为实体小按钮 -->
-                         <button class="settings-mini-btn" onclick="document.getElementById('bg-input').click()">上传</button>
-                         <button class="settings-mini-btn" id="remove-bg-btn">移除</button>
+                         <!-- Upgrade to solid mini buttons -->
+                         <button class="settings-mini-btn" onclick="document.getElementById('bg-input').click()">Upload</button>
+                         <button class="settings-mini-btn" id="remove-bg-btn">Remove</button>
                          
-                         <!-- 保持原有的隐藏 input 和预览图逻辑 -->
+                         <!-- Maintain original hidden input and preview logic -->
                          <input type="file" id="bg-input" accept="image/*" hidden>
                          <img id="bg-preview" class="settings-bg-preview">
                      </div>
@@ -2390,7 +2390,7 @@
             </div>
             
             <div class="settings-item-block">
-                <label>气泡主题</label>
+                <label>Bubble Theme</label>
                  <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
                     <select id="theme-preset-select" class="settings-select" style="flex:1; margin-right:10px;"></select>
                     <div style="display:flex; gap:5px;">
@@ -2398,52 +2398,52 @@
                         <button id="delete-theme-preset-btn" class="settings-icon-btn" style="color:#ff3b30;">🗑️</button>
                     </div>
                  </div>
-                 <!-- 补全所有主题选项 -->
+                 <!-- Complete all theme options -->
                  <div class="theme-selector" style="max-height: 120px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 12px; padding: 5px 0;">
-                      <label><input type="radio" name="theme-select" value="default" id="theme-default"> 默认</label>
-                      <label><input type="radio" name="theme-select" value="pink_blue"> 粉蓝</label> 
-                      <label><input type="radio" name="theme-select" value="blue_white"> 蓝白</label>
-                      <label><input type="radio" name="theme-select" value="purple_yellow"> 紫黄</label>
-                      <label><input type="radio" name="theme-select" value="black_white"> 黑白</label>
-                      <label><input type="radio" name="theme-select" value="yellow_white"> 黄白</label>
-                      <label><input type="radio" name="theme-select" value="red_black"> 红黑</label>
-                      <label><input type="radio" name="theme-select" value="blue_yellow"> 蓝黄</label>
-                      <label><input type="radio" name="theme-select" value="pink_yellow"> 粉黄</label>
-                      <label><input type="radio" name="theme-select" value="pink_purple"> 粉紫</label>
-                      <label><input type="radio" name="theme-select" value="gray_white"> 灰白</label>
-                      <label><input type="radio" name="theme-select" value="blue_green"> 蓝绿</label>
-                      <label><input type="radio" name="theme-select" value="pink_white"> 粉白</label>
-                      <label><input type="radio" name="theme-select" value="pink_black"> 粉黑</label>
-                      <label><input type="radio" name="theme-select" value="pink_green"> 粉绿</label>
-                      <label><input type="radio" name="theme-select" value="green_black"> 绿黑</label>
+                      <label><input type="radio" name="theme-select" value="default" id="theme-default"> Default</label>
+                      <label><input type="radio" name="theme-select" value="pink_blue"> Pink Blue</label> 
+                      <label><input type="radio" name="theme-select" value="blue_white"> Blue White</label>
+                      <label><input type="radio" name="theme-select" value="purple_yellow"> Purple Yellow</label>
+                      <label><input type="radio" name="theme-select" value="black_white"> Black White</label>
+                      <label><input type="radio" name="theme-select" value="yellow_white"> Yellow White</label>
+                      <label><input type="radio" name="theme-select" value="red_black"> Red Black</label>
+                      <label><input type="radio" name="theme-select" value="blue_yellow"> Blue Yellow</label>
+                      <label><input type="radio" name="theme-select" value="pink_yellow"> Pink Yellow</label>
+                      <label><input type="radio" name="theme-select" value="pink_purple"> Pink Purple</label>
+                      <label><input type="radio" name="theme-select" value="gray_white"> Gray White</label>
+                      <label><input type="radio" name="theme-select" value="blue_green"> Blue Green</label>
+                      <label><input type="radio" name="theme-select" value="pink_white"> Pink White</label>
+                      <label><input type="radio" name="theme-select" value="pink_black"> Pink Black</label>
+                      <label><input type="radio" name="theme-select" value="pink_green"> Pink Green</label>
+                      <label><input type="radio" name="theme-select" value="green_black"> Green Black</label>
                       
-                      <button id="reset-theme-btn" class="settings-text-btn" style="margin-left: auto;">重置默认</button>
+                      <button id="reset-theme-btn" class="settings-text-btn" style="margin-left: auto;">Reset Default</button>
                  </div>
             </div>
 
             <div class="settings-item">
-                 <label>字体大小 <span id="font-size-value" style="color:#888; font-size:12px;">13px</span></label>
+                 <label>Font Size <span id="font-size-value" style="color:#888; font-size:12px;">13px</span></label>
                  <div class="settings-right" style="width: 50%;">
                     <input type="range" id="font-size-slider" min="12" max="20" step="1" style="width:100%;">
                  </div>
             </div>
             
             <div class="settings-item-block">
-                 <label>自定义 CSS <button id="reset-custom-css-btn" style="float:right; font-size:12px;">重置</button></label>
-                 <textarea id="custom-css-input" rows="3" class="settings-textarea" placeholder="/* 针对当前聊天的CSS */"></textarea>
+                 <label>Custom CSS <button id="reset-custom-css-btn" style="float:right; font-size:12px;">Reset</button></label>
+                 <textarea id="custom-css-input" rows="3" class="settings-textarea" placeholder="/* CSS for the current chat */"></textarea>
             </div>
 
             <div class="settings-item-block">
-                <label>效果预览</label>
+                <label>Preview</label>
                 <div id="settings-preview-area" style="margin-top:10px;"></div>
             </div>
             
             <div class="settings-item-block" id="lyrics-position-group" style="display: none;">
-                 <label>歌词栏设置</label>
+                 <label>Lyrics Position</label>
                  <div style="display:flex; gap:10px; margin-top:10px;">
-                     <select id="lyrics-vertical-pos" class="settings-select"><option value="top">顶部</option><option value="bottom">底部</option></select>
-                     <select id="lyrics-horizontal-pos" class="settings-select"><option value="center">居中</option><option value="left">居左</option><option value="right">居右</option></select>
-                     <input type="number" id="lyrics-offset-input" class="settings-num-input" value="10" placeholder="偏移">
+                     <select id="lyrics-vertical-pos" class="settings-select"><option value="top">Top</option><option value="bottom">Bottom</option></select>
+                     <select id="lyrics-horizontal-pos" class="settings-select"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select>
+                     <input type="number" id="lyrics-offset-input" class="settings-num-input" value="10" placeholder="Offset">
                  </div>
             </div>
         </div>
@@ -2451,17 +2451,17 @@
         <!-- 第六组：数据与操作 (底部) -->
         <div class="settings-section">
              <div class="settings-item clickable" id="search-history-btn">
-                 <label>查找聊天记录</label>
+                 <label>Search Chat History</label>
                  <div class="settings-right">›</div>
              </div>
              
              <div class="settings-item clickable" id="export-single-chat-btn">
-                 <label>导出聊天记录</label>
+                 <label>Export Chat History</label>
                  <div class="settings-right">›</div>
              </div>
              
              <div class="settings-item clickable" id="import-single-chat-btn">
-                 <label>导入聊天记录</label>
+                 <label>Import Chat History</label>
                  <div class="settings-right">
                      ›
                      <input type="file" id="import-single-chat-input" accept="application/json" hidden>
@@ -2469,12 +2469,12 @@
              </div>
 
              <div class="settings-item clickable" id="clear-chat-btn">
-                 <label style="color: #ff3b30;">清空聊天记录</label>
+                 <label style="color: #ff3b30;">Clear Chat History</label>
                  <div class="settings-right">›</div>
              </div>
              
              <div class="settings-item clickable" id="block-chat-btn">
-                 <label style="color: #ff3b30;">拉黑对方 / 移出群聊</label>
+                 <label style="color: #ff3b30;">Block User / Remove from Group</label>
                  <div class="settings-right">›</div>
              </div>
         </div>
@@ -2485,12 +2485,12 @@
     <div id="rendering-rules-screen" class="screen">
       <div class="header"> 
         <span class="back-btn" onclick="showScreen('home-screen')">‹</span> 
-        <span data-lang-key="homeAppRenderer">渲染规则</span> 
+        <span data-lang-key="homeAppRenderer">Rendering Rules</span> 
         <div class="header-actions">
-            <span class="action-btn" id="import-rules-btn" title="导入规则">
+            <span class="action-btn" id="import-rules-btn" title="Import Rules">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             </span>
-            <span class="action-btn" id="manage-rules-btn" title="管理/多选">
+            <span class="action-btn" id="manage-rules-btn" title="Manage/Select Multiple">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
         <polyline points="9 11 12 14 22 4"></polyline>
@@ -2504,34 +2504,34 @@
       
       <div id="rules-action-bar" style="display: none; position: absolute; bottom: 0; left: 0; width: 100%; padding: 15px 20px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-top: 1px solid #eee; box-sizing: border-box; justify-content: space-between; align-items: center; z-index: 10;">
           <label style="display:flex; align-items:center; gap:5px; font-size:16px;">
-              <input type="checkbox" id="select-all-rules-checkbox"> 全选
+              <input type="checkbox" id="select-all-rules-checkbox"> Select All
           </label>
           <div style="display:flex; gap:10px;">
-              <button id="export-selected-rules-btn" class="settings-mini-btn" style="background-color: #007aff; color: white; border: none;">导出 (0)</button>
-              <button id="delete-selected-rules-btn" class="settings-mini-btn" style="color: #ff3b30;">删除 (0)</button>
+              <button id="export-selected-rules-btn" class="settings-mini-btn" style="background-color: #007aff; color: white; border: none;">Export (0)</button>
+              <button id="delete-selected-rules-btn" class="settings-mini-btn" style="color: #ff3b30;">Delete (0)</button>
           </div>
       </div>
     </div>
     <input type="file" id="import-rules-input" accept=".json" style="display: none;">
     <div id="rule-editor-modal" class="modal">
       <div class="modal-content" style="height: 85%;">
-        <div class="modal-header"> <span id="rule-editor-title">创建新规则</span> </div>
+        <div class="modal-header"> <span id="rule-editor-title">Create New Rule</span> </div>
         <div class="modal-body" style="display: flex; flex-direction: column; gap: 15px;">
-          <div class="form-group" style="flex-shrink: 0;"> <label for="rule-name-input">规则名称</label> <input type="text" id="rule-name-input" placeholder="例如：美团外卖卡片"> </div>
-          <div class="form-group" style="flex-shrink: 0;"> <label for="rule-chat-id-select">绑定范围</label> <select id="rule-chat-id-select">
-              <option value="global">公用 (所有角色)</option>
+          <div class="form-group" style="flex-shrink: 0;"> <label for="rule-name-input">Rule Name</label> <input type="text" id="rule-name-input" placeholder="e.g., Meituan Waimai Card"> </div>
+          <div class="form-group" style="flex-shrink: 0;"> <label for="rule-chat-id-select">Scope</label> <select id="rule-chat-id-select">
+              <option value="global">Global (All Roles)</option>
             </select> </div>
-          <div class="form-group" style="flex-grow: 1; display: flex; flex-direction: column;"> <label for="rule-regex-input">正则表达式 (使用g作为标志)</label> <textarea id="rule-regex-input" rows="3" style="font-family: monospace; resize: vertical;" placeholder="例如：MTR\[(.*?)\]\[(.*?)\|(.*?)\]"></textarea>
+          <div class="form-group" style="flex-grow: 1; display: flex; flex-direction: column;"> <label for="rule-regex-input">Regular Expression (use g flag)</label> <textarea id="rule-regex-input" rows="3" style="font-family: monospace; resize: vertical;" placeholder="e.g., MTR\[(.*?)\]\[(.*?)\|(.*?)\]"></textarea>
           </div>
-          <div class="form-group" style="flex-grow: 2; display: flex; flex-direction: column;"> <label for="rule-template-input">HTML 模板 (用 $1, $2 引用)</label> <textarea id="rule-template-input" rows="6" style="font-family: monospace; resize: vertical;"
-              placeholder="例如：<div class=`waimai-card`>...<span>$2</span>...</div>"></textarea> </div>
-          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;"> <label for="rule-enabled-switch" style="margin-bottom: 0;">启用规则</label> <label class="toggle-switch"> <input type="checkbox" id="rule-enabled-switch" checked>
+          <div class="form-group" style="flex-grow: 2; display: flex; flex-direction: column;"> <label for="rule-template-input">HTML Template (use $1, $2 for references)</label> <textarea id="rule-template-input" rows="6" style="font-family: monospace; resize: vertical;"
+              placeholder="e.g., <div class=`waimai-card`>...<span>$2</span>...</div>"></textarea> </div>
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;"> <label for="rule-enabled-switch" style="margin-bottom: 0;">Enable Rule</label> <label class="toggle-switch"> <input type="checkbox" id="rule-enabled-switch" checked>
               <span class="slider"></span> </label> </div>
 <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
     <label for="rule-do-not-send-switch" style="margin-bottom: 0;">
-        渲染时从上下文中删除
+        Remove from context when rendering
         <p style="font-size: 12px; font-weight: normal; color: #999; margin-top: 5px;">
-            开启后，匹配此规则的消息将不会被发送给AI，仅用于前端显示。
+            When enabled, messages matching this rule will not be sent to the AI and are only used for front-end display.
         </p>
     </label>
     <label class="toggle-switch">
@@ -2540,15 +2540,15 @@
     </label>
 </div>
         </div>
-        <div class="modal-footer"> <button class="cancel" id="cancel-rule-editor-btn" data-lang-key="cancel">取消</button> <button class="save" id="save-rule-btn"data-lang-key="save">保存规则</button> </div>
+        <div class="modal-footer"> <button class="cancel" id="cancel-rule-editor-btn" data-lang-key="cancel">Cancel</button> <button class="save" id="save-rule-btn"data-lang-key="save">Save Rule</button> </div>
       </div>
     </div>
     <div id="search-history-screen" class="screen">
-      <div class="header"> <span class="back-btn" id="search-history-back-btn">‹</span> <span>搜索聊天记录</span> <span style="width: 30px;"></span> </div>
+      <div class="header"> <span class="back-btn" id="search-history-back-btn">‹</span> <span>Search Chat History</span> <span style="width: 30px;"></span> </div>
       <div id="search-bar" style="padding: 10px 15px; border-bottom: 1px solid var(--border-color); background-color: var(--secondary-bg); flex-shrink: 0;">
-        <div style="display: flex; gap: 10px; margin-bottom: 10px;"> <input type="search" id="keyword-search-input" placeholder="输入关键词..." style="flex-grow: 1; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 16px;"> <input type="date" id="date-search-input"
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;"> <input type="search" id="keyword-search-input" placeholder="Enter keyword..." style="flex-grow: 1; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 16px;"> <input type="date" id="date-search-input"
             style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 16px;"> </div>
-        <div style="display: flex; gap: 10px;"> <button id="execute-search-btn" class="form-button" style="margin-top: 0; flex-grow: 1;">搜索</button> <button id="clear-search-btn" class="form-button form-button-secondary" style="margin-top: 0; flex-grow: 1;">重置</button> </div>
+        <div style="display: flex; gap: 10px;"> <button id="execute-search-btn" class="form-button" style="margin-top: 0; flex-grow: 1;">Search</button> <button id="clear-search-btn" class="form-button form-button-secondary" style="margin-top: 0; flex-grow: 1;">Reset</button> </div>
       </div>
       <div id="chat-search-results-list" class="list-container" style="padding: 15px; display: flex; flex-direction: column; gap: 15px;"> </div>
     </div>
@@ -2557,25 +2557,25 @@
     <div class="alipay-header-area">
         <div class="alipay-nav">
             <span class="back-btn" onclick="showScreen('home-screen')">‹</span>
-            <span class="alipay-title">支付宝</span>
-            <span class="alipay-action" onclick="handleUserTopUp()">充值</span>
+            <span class="alipay-title">Alipay</span>
+            <span class="alipay-action" onclick="handleUserTopUp()">Top Up</span>
         </div>
     </div>
     
     <div class="alipay-card-container">
         <div class="alipay-balance-card">
             <div class="balance-label">
-                <span>总资产(CNY)</span>
+                <span>Total Assets (CNY)</span>
                 </div>
             <div class="balance-amount" id="alipay-balance-display">0.00</div>
-            <div class="balance-status-tag" id="alipay-status-tag">标准会员</div>
+            <div class="balance-status-tag" id="alipay-status-tag">Standard Member</div>
         </div>
 
         <div class="alipay-grid-menu">
             <div class="alipay-menu-item" onclick="openFundScreen()">
                 <div class="menu-icon">📈</div>
                 <div class="menu-info">
-                    <div class="menu-title">基金理财</div>
+                    <div class="menu-title">Fund Management</div>
                     <div class="menu-trend" id="fund-market-trend-preview" style="font-size:12px;">+2.35%</div>
                 </div>
                 <div class="menu-arrow">›</div>
@@ -2594,123 +2594,123 @@
     <!-- 头部：添加了 class="fund-header-area" -->
     <div class="header fund-header-area">
         <span class="back-btn" onclick="showScreen('alipay-screen')" style="color: white;">‹</span>
-        <span>理财市场</span>
-        <span class="action-btn" onclick="refreshFundMarket()" style="font-size: 14px; color: white;">刷新</span>
+        <span>Fund Market</span>
+        <span class="action-btn" onclick="refreshFundMarket()" style="font-size: 14px; color: white;">Refresh</span>
     </div>
     
     <!-- 资产卡片：添加了 class="fund-asset-card" -->
     <div class="fund-asset-card">
-        <div style="font-size: 13px; opacity: 0.8;">持有总资产 (CNY)</div>
+        <div style="font-size: 13px; opacity: 0.8;">Total Assets (CNY)</div>
         <div style="font-size: 32px; font-weight: 700; margin: 5px 0;" id="fund-total-assets">0.00</div>
         <div style="font-size: 13px; display: flex; gap: 15px;">
-            <span>昨日收益 <span id="fund-yesterday-profit">0.00</span></span>
-            <span>持有收益 <span id="fund-total-profit">0.00</span></span>
+            <span>Yesterday's Profit <span id="fund-yesterday-profit">0.00</span></span>
+            <span>Total Profit <span id="fund-total-profit">0.00</span></span>
         </div>
     </div>
 
     <div class="list-container" style="padding: 20px 15px; padding-bottom: 80px; background-color: #f5f5f5; border-radius: 20px 20px 0 0; overflow-y: auto; margin-top: -20px;">
         <div class="frame-tabs" style="background: white; border-radius: 12px; padding: 5px; margin-bottom: 15px; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-            <div id="tab-fund-market" class="frame-tab active" onclick="switchFundTab('market')" style="border-radius: 8px;">市场热门</div>
-            <div id="tab-fund-my" class="frame-tab" onclick="switchFundTab('my')" style="border-radius: 8px;">我的持仓</div>
+            <div id="tab-fund-market" class="frame-tab active" onclick="switchFundTab('market')" style="border-radius: 8px;">Market Hot</div>
+            <div id="tab-fund-my" class="frame-tab" onclick="switchFundTab('my')" style="border-radius: 8px;">My Holdings</div>
         </div>
 
         <div id="fund-market-list" style="display: block;"></div>
         <div id="fund-my-list" style="display: none;"></div>
         
         <p style="font-size: 12px; color: #999; text-align: center; margin-top: 20px;">
-            市场有风险，投资需谨慎<br>模拟数据仅供娱乐
+            The market has risks, invest cautiously<br>Simulation data is for entertainment only
         </p>
     </div>
 </div>
 
-<!-- 基金交易弹窗 -->
+<!-- Fund Trade Modal -->
 <div id="fund-trade-modal" class="modal">
     <div class="modal-content" style="width: 300px; height: auto;">
         <div class="modal-header">
-            <span id="fund-trade-title">基金交易</span>
+            <span id="fund-trade-title">Fund Trade</span>
         </div>
         <div class="modal-body">
             <div style="margin-bottom: 15px; padding: 10px; background: #f9f9f9; border-radius: 8px;">
                 <div id="fund-trade-name" style="font-weight: bold; font-size: 16px;"></div>
                 <div id="fund-trade-code" style="font-size: 12px; color: #999;"></div>
                 <div style="display: flex; justify-content: space-between; margin-top: 8px;">
-                    <span style="font-size: 13px;">当前净值: <span id="fund-trade-nav" style="color: #1677ff; font-weight: bold;"></span></span>
-                    <span style="font-size: 13px;">日涨跌: <span id="fund-trade-change"></span></span>
+                    <span style="font-size: 13px;">Current NAV: <span id="fund-trade-nav" style="color: #1677ff; font-weight: bold;"></span></span>
+                    <span style="font-size: 13px;">Daily Change: <span id="fund-trade-change"></span></span>
                 </div>
             </div>
             
             <div class="form-group">
-                <label id="fund-trade-label">买入金额 (余额: ¥<span id="fund-wallet-balance"></span>)</label>
-                <!-- 修复：强制 type="number" -->
-                <input type="number" id="fund-trade-amount" placeholder="请输入金额" style="font-size: 24px; font-weight: bold; color: #1677ff; border-bottom: 2px solid #eee; padding: 10px 0;">
+                <label id="fund-trade-label">Buy Amount (Balance: ¥<span id="fund-wallet-balance"></span>)</label>
+                <!-- Fix: Force type="number" -->
+                <input type="number" id="fund-trade-amount" placeholder="Enter amount" style="font-size: 24px; font-weight: bold; color: #1677ff; border-bottom: 2px solid #eee; padding: 10px 0;">
             </div>
             <p id="fund-trade-info" style="font-size: 12px; color: #666; margin-top: 5px;"></p>
         </div>
         <div class="modal-footer">
-            <button class="cancel" onclick="document.getElementById('fund-trade-modal').classList.remove('visible')">取消</button>
-            <!-- 修复：直接绑定 onclick 函数，不再依赖 addEventListener -->
-            <button class="save" id="fund-confirm-btn" onclick="handleFundTradeConfirm()">确认</button>
+            <button class="cancel" onclick="document.getElementById('fund-trade-modal').classList.remove('visible')">Cancel</button>
+            <!-- Fix: Directly bind onclick function, no longer rely on addEventListener -->
+            <button class="save" id="fund-confirm-btn" onclick="handleFundTradeConfirm()">Confirm</button>
         </div>
     </div>
 </div>
 <div id="auction-screen" class="screen" style="background-color: #121212; color: #e0e0e0;">
     <div class="header" style="background-color: #1c1c1e; color: #d4af37; border-bottom: 1px solid #333;">
     <span class="back-btn" onclick="showScreen('home-screen')" style="color: #d4af37;">‹</span>
-    <span>黑市拍卖</span>
+    <span>Black Market Auction</span>
     <div class="header-actions">
-        <span class="action-btn" onclick="generateNewAuctionItem()">新拍品</span>
-        <span class="action-btn" onclick="openInventoryModal()">📦 仓库</span>
+        <span class="action-btn" onclick="generateNewAuctionItem()">New Item</span>
+        <span class="action-btn" onclick="openInventoryModal()">📦 Inventory</span>
         
     </div>
    </div>
     
-    <!-- 拍品展示区 -->
+    <!-- Auction Display Area -->
     <div id="auction-main-display" style="padding: 20px; text-align: center; height: 45%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
         <div id="auction-item-image-container" style="width: 200px; height: 200px; border: 2px solid #d4af37; border-radius: 10px; overflow: hidden; box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); background: #000; margin-bottom: 15px; position: relative;">
             <img id="auction-item-img" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
-            <div id="auction-loading" style="color: #666; margin-top: 90px;">等待拍品...</div>
+            <div id="auction-loading" style="color: #666; margin-top: 90px;">Waiting for item...</div>
         </div>
         <h2 id="auction-item-name" style="margin: 5px 0; font-size: 20px; color: #fff;">---</h2>
         <p id="auction-item-desc" style="font-size: 12px; color: #888; margin: 0; max-height: 40px; overflow: hidden;">---</p>
     </div>
 
-    <!-- 竞价信息区 -->
+    <!-- Bidding Information Area -->
     <div style="background-color: #1c1c1e; padding: 15px; border-radius: 20px 20px 0 0; flex-grow: 1; display: flex; flex-direction: column; box-shadow: 0 -4px 20px rgba(0,0,0,0.5);">
         
         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #333;">
             <div>
-                <div style="font-size: 12px; color: #888;">当前最高价</div>
+                <div style="font-size: 12px; color: #888;">Current Highest Bid</div>
                 <div id="auction-current-price" style="font-size: 32px; font-weight: bold; color: #ff4d4f; font-family: monospace;">¥ 0</div>
             </div>
             <div style="text-align: right;">
-                <div style="font-size: 12px; color: #888;">倒计时</div>
+                <div style="font-size: 12px; color: #888;">Countdown</div>
                 <div id="auction-timer" style="font-size: 24px; font-weight: bold; color: #d4af37;">--</div>
             </div>
         </div>
 
-        <!-- 实时出价记录 -->
+        <!-- Real-time Bidding Log -->
         <div id="auction-log" style="flex-grow: 1; overflow-y: auto; font-size: 13px; margin-bottom: 15px; height: 100px;">
-            <div style="color: #666; text-align: center;">等待开拍...</div>
+            <div style="color: #666; text-align: center;">Waiting for auction...</div>
         </div>
 
-        <!-- 操作按钮 -->
+        <!-- Action Buttons -->
         <div id="auction-controls" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
             <button class="form-button-secondary" onclick="placeBid(1.1)" style="background: #333; color: white; border: 1px solid #555;">+10%</button>
             <button class="form-button-secondary" onclick="placeBid(1.5)" style="background: #333; color: white; border: 1px solid #555;">+50%</button>
-            <button class="form-button" onclick="placeBid('custom')" style="background: linear-gradient(135deg, #d4af37, #f2d06b); color: black; font-weight: bold; border: none;">出价</button>
+            <button class="form-button" onclick="placeBid('custom')" style="background: linear-gradient(135deg, #d4af37, #f2d06b); color: black; font-weight: bold; border: none;">Place Bid</button>
         </div>
     </div>
 </div>
 <div id="todo-list-screen" class="screen" style="background-color: #f2f2f7;">
     <div class="header">
         <span class="back-btn" id="todo-list-back-btn">‹</span>
-        <span>待办事项</span>
+        <span>To-Do List</span>
         <span class="action-btn" id="add-todo-btn" style="font-size: 24px;">+</span>
     </div>
     
     <div class="todo-date-navigator">
         <button id="todo-prev-day-btn">‹</button>
-        <div id="todo-current-date-display">今天</div>
+        <div id="todo-current-date-display">Today</div>
         <button id="todo-next-day-btn">›</button>
     </div>
 
@@ -2726,10 +2726,10 @@
     <span class="gr-title">Green River</span>
     
     <div class="gr-header-actions">
-        <button class="gr-icon-btn" onclick="openAuthorManager()" title="作者管理">
+        <button class="gr-icon-btn" onclick="openAuthorManager()" title="Author Management">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         </button>
-        <button class="gr-icon-btn" onclick="createNewStory()" title="新建作品">
+        <button class="gr-icon-btn" onclick="createNewStory()" title="New Story">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </button>
     </div>
@@ -2737,7 +2737,7 @@
     
     <div class="gr-content-area">
         <div class="gr-section-header">
-            <span class="gr-section-title">书架 Library</span>
+            <span class="gr-section-title">Library</span>
         </div>
         <div id="gr-book-list" class="gr-grid-list">
             </div>
@@ -2776,8 +2776,8 @@
     <div id="gr-sidebar-overlay" onclick="closeChapterList()"></div>
     <div id="gr-chapter-sidebar">
         <div class="gr-sidebar-header">
-            <span>目录 Contents</span>
-            <span id="gr-total-chapters" style="font-size:12px; color:#888;">共 0 章</span>
+            <span>Contents</span>
+            <span id="gr-total-chapters" style="font-size:12px; color:#888;">Total 0 Chapters</span>
         </div>
         <div id="gr-chapter-list-content">
             </div>
@@ -2788,18 +2788,18 @@
 
     <div class="gr-control-panel">
         <div id="gr-pagination-controls" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-            <button class="gr-text-btn" id="gr-prev-chapter-btn">上一章</button>
+            <button class="gr-text-btn" id="gr-prev-chapter-btn">Previous Chapter</button>
             <button class="gr-icon-btn" id="gr-menu-btn" onclick="openChapterList()">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
             </button>
-            <button class="gr-text-btn" id="gr-next-chapter-btn">下一章</button>
+            <button class="gr-text-btn" id="gr-next-chapter-btn">Next Chapter</button>
         </div>
 
         <div id="gr-writing-controls" style="display:none; gap:10px; align-items:center; width:100%; margin-top:10px;">
              <div class="gr-input-group" style="flex-grow:1;">
-                <input type="text" id="gr-direction-input" class="gr-input" placeholder="输入本章剧情走向 (例如：两人发生争吵)...">
+                <input type="text" id="gr-direction-input" class="gr-input" placeholder="Enter the direction of this chapter (e.g., a quarrel between two characters)...">
             </div>
-            <button id="gr-reroll-btn" class="gr-main-btn" style="background-color:#F4F4F5; color:#666; border:1px solid #ddd; padding: 10px;" title="重写本章">
+            <button id="gr-reroll-btn" class="gr-main-btn" style="background-color:#F4F4F5; color:#666; border:1px solid #ddd; padding: 10px;" title="Rewrite this chapter">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
             </button>
             <button id="gr-generate-btn" class="gr-main-btn">
@@ -2817,18 +2817,18 @@
     <div class="mail-header">
     <button class="mail-icon-btn" onclick="showScreen('home-screen')">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        <span style="font-size: 16px; margin-left: -2px;">返回</span>
+        <span style="font-size: 16px; margin-left: -2px;">Back</span>
     </button>
     
     <div class="mail-header-actions">
-        <button class="mail-icon-btn" onclick="openEmailSettings()" title="邮箱配置">
+        <button class="mail-icon-btn" onclick="openEmailSettings()" title="Email Settings">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.47a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
                 <circle cx="12" cy="12" r="3"></circle>
             </svg>
         </button>
 
-        <button class="mail-icon-btn" onclick="handleQuickReceiveMail()" title="一键接收新邮件">
+        <button class="mail-icon-btn" onclick="handleQuickReceiveMail()" title="Quick Receive Mail">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                 <path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -2837,25 +2837,25 @@
             </svg>
         </button>
 
-        <button id="mail-edit-btn" class="mail-icon-btn" onclick="toggleEmailEditMode()" title="编辑列表">
-        编辑
+        <button id="mail-edit-btn" class="mail-icon-btn" onclick="toggleEmailEditMode()" title="Edit List">
+        Edit
     </button>
     </div>
 </div>
 
     <div style="flex-shrink: 0;">
-        <h1 class="mail-large-title">收件箱</h1>
+        <h1 class="mail-large-title">Inbox</h1>
         <div class="mail-search-bar">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" placeholder="搜索" id="mail-search-input">
+            <input type="text" placeholder="Search" id="mail-search-input">
         </div>
     </div>
 
     <div id="email-list" class="mail-list-container">
         </div>
      <div id="mail-action-bar" style="display: none;">
-        <div class="select-all-btn" id="mail-select-all-btn">全选</div>
-        <button id="mail-delete-selected-btn" class="mail-delete-action-btn">删除 (0)</button>
+        <div class="select-all-btn" id="mail-select-all-btn">Select All</div>
+        <button id="mail-delete-selected-btn" class="mail-delete-action-btn">Delete (0)</button>
     </div>
 </div>
 
@@ -2863,14 +2863,14 @@
     <div class="mail-detail-header">
         <button class="mail-icon-btn" onclick="closeEmailDetail()">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-            <span style="color: #007AFF; font-size: 16px; margin-left: -2px;">收件箱</span>
+            <span style="color: #007AFF; font-size: 16px; margin-left: -2px;">Inbox</span>
         </button>
         
         <div class="mail-header-actions">
-            <button class="mail-icon-btn" id="forward-email-btn" title="转发到聊天">
+            <button class="mail-icon-btn" id="forward-email-btn" title="Forward to Chat">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
             </button>
-            <button class="mail-icon-btn" id="delete-email-btn" title="删除邮件" style="color: #ff3b30;">
+            <button class="mail-icon-btn" id="delete-email-btn" title="Delete Email" style="color: #ff3b30;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
             </button>
         </div>
@@ -2897,61 +2897,61 @@
     
 </div>
 
-<!-- 邮件生成器配置弹窗 -->
+<!-- Email Generator Configuration Modal -->
 <div id="email-generator-modal" class="modal">
     <div class="modal-content" style="height: 85%; background-color: #FAFAF9; border-radius: 20px;">
         <div class="mail-modal-header">
-            <span>收件箱配置</span>
+            <span>Inbox Configuration</span>
         </div>
         <div class="modal-body" style="padding: 20px;">
             
-            <!-- 1. 身份设定 -->
+            <!-- 1. User Persona -->
             <div class="gr-form-group">
-                <label>收件人身份 (User Persona)</label>
+                <label>User Persona</label>
                 
                 <select id="mail-user-persona-select" class="gr-input" style="margin-bottom: 8px; padding: 8px; border:1px solid #ddd;">
-                    <option value="">-- 仅使用下方关键词 --</option>
+                    <option value="">-- Only use the keywords below --</option>
                 </select>
 
-                <input type="text" id="mail-user-mask" class="gr-input" placeholder="例如：侦探、公司高管、神秘人..." value="普通用户">
-                <p style="font-size:11px; color:#999; margin-top:5px;">选择预设可提供详细背景，下方输入框用于定义当前具体的社会身份。</p>
+                <input type="text" id="mail-user-mask" class="gr-input" placeholder="e.g., Detective, Corporate Executive, Mysterious Person..." value="Regular User">
+                <p style="font-size:11px; color:#999; margin-top:5px;">Selecting a preset provides detailed background, while the input below defines the current specific social identity.</p>
             </div>
 
-            <!-- 2. 世界观设定 -->
+            <!-- 2. World Context -->
             <div class="gr-form-group">
-                <label>邮件系统背景 (World Context)</label>
-                <textarea id="mail-world-context" class="gr-input" rows="3" placeholder="例如：赛博朋克黑客论坛通知、维多利亚时期的信件、现代职场垃圾邮件..."></textarea>
+                <label>World Context</label>
+                <textarea id="mail-world-context" class="gr-input" rows="3" placeholder="e.g., Cyberpunk hacker forum notifications, Victorian-era letters, modern workplace spam..."></textarea>
             </div>
 
-            <!-- 3. 发件人来源 -->
+            <!-- 3. Sender Source -->
             <div class="gr-form-group">
-                <label>发件人来源 (多选)</label>
+                <label>Sender Source (Multiple Choice)</label>
                 <div class="gr-checkbox-list" id="mail-sender-list">
                     <!-- JS 动态填充角色和 NPC -->
                 </div>
                 <label style="margin-top:10px; display:flex; align-items:center;">
-                    <input type="checkbox" id="mail-allow-random-npc" checked> 允许生成随机陌生人/垃圾邮件
+                    <input type="checkbox" id="mail-allow-random-npc" checked> Allow generating random strangers/spam
                 </label>
             </div>
 
-            <!-- 4. 关联上下文 -->
+            <!-- 4. Related Context -->
             <div class="gr-form-group">
-                <label>关联记忆与世界书</label>
+                <label>Related Memories and World Books</label>
                 <div class="gr-checkbox-list" id="mail-context-list">
-                    <!-- JS 动态填充世界书 -->
+                    <!-- JS dynamically populates world books -->
                 </div>
             </div>
           <div class="gr-form-group">
-                <label>生成数量</label>
+                <label>Number of Emails</label>
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <input type="number" id="mail-gen-count" class="gr-input" value="3" min="1" max="10" style="flex:1;">
-                    <span style="font-size: 13px; color: #888;">封</span>
+                    <span style="font-size: 13px; color: #888;">emails</span>
                 </div>
             </div>
         </div>
         <div class="modal-footer" style="border-top: 1px solid #E5E5E5; display:flex; gap:15px;">
-            <button class="cancel" style="background:#F5F5F7; color:#000; border:none;" onclick="document.getElementById('email-generator-modal').classList.remove('visible')">取消</button>
-            <button class="save" style="background:#007AFF; color:#fff; border:none;" id="start-generate-email-btn">接收邮件</button>
+            <button class="cancel" style="background:#F5F5F7; color:#000; border:none;" onclick="document.getElementById('email-generator-modal').classList.remove('visible')">Cancel</button>
+            <button class="save" style="background:#007AFF; color:#fff; border:none;" id="start-generate-email-btn">Receive Emails</button>
         </div>
     </div>
 </div>
@@ -2962,24 +2962,24 @@
               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4"></path>
               <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path>
-            </svg> </span> <span class="action-btn" id="shopping-settings-btn" title="生成设置"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            </svg> </span> <span class="action-btn" id="shopping-settings-btn" title="Settings"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path
                 d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.44,0.17-0.48,0.41L9.12,4.84c-0.59,0.24-1.12,0.56-1.62,0.94L5.11,4.82c-0.22-0.08-0.47,0-0.59,0.22l-1.92,3.32 c-0.12,0.22-0.07,0.47,0.12,0.61l2.03,1.58C4.84,11.36,4.82,11.68,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.48,2.03 c0.04,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.48-0.41l0.48-2.03c0.59-0.24,1.12-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z">
               </path>
-            </svg> </span> <span class="action-btn" id="delete-current-category-btn" title="删除当前分类" style="display: none; color: rgb(255, 59, 48);"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2"
+            </svg> </span> <span class="action-btn" id="delete-current-category-btn" title="Delete Current Category" style="display: none; color: rgb(255, 59, 48);"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
               <line x1="18" y1="9" x2="12" y2="15"></line>
               <line x1="12" y1="9" x2="18" y2="15"></line>
-            </svg> </span> </div> <span>购物中心</span>
-        <div class="header-actions"> <span class="action-btn" id="manage-products-btn" title="管理商品" style="color: var(--text-primary);"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            </svg> </span> </div> <span>Shopping Center</span>
+        <div class="header-actions"> <span class="action-btn" id="manage-products-btn" title="Manage Products" style="color: var(--text-primary);"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
               <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-            </svg> </span> <span class="action-btn" id="add-new-product-btn" title="添加新商品"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            </svg> </span> <span class="action-btn" id="add-new-product-btn" title="Add New Product"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="8" x2="12" y2="16"></line>
               <line x1="8" y1="12" x2="16" y2="12"></line>
-            </svg> </span> <span class="action-btn" id="go-to-cart-btn" title="查看购物车"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            </svg> </span> <span class="action-btn" id="go-to-cart-btn" title="View Cart"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="9" cy="21" r="1"></circle>
               <circle cx="20" cy="21" r="1"></circle>
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -2990,103 +2990,103 @@
       <div id="shopping-action-bar"> <label class="select-all-label"> <input type="checkbox" id="select-all-products-checkbox"> 全选 </label> <button id="delete-selected-products-btn" class="action-bar-btn">删除 (0)</button> </div>
     </div>
     <div id="product-detail-screen" class="screen">
-      <div class="header"> <span class="back-btn" id="product-detail-back-btn">‹</span> <span>商品详情</span> <span style="width: 30px;"></span> </div>
+      <div class="header"> <span class="back-btn" id="product-detail-back-btn">‹</span> <span>Product Details</span> <span style="width: 30px;"></span> </div>
       <div id="product-detail-content" class="list-container"> </div>
-      <div id="product-detail-footer"> <button class="footer-btn add-to-cart-detail-btn">加入购物车</button> <button class="footer-btn buy-now-btn">立即购买</button> </div>
+      <div id="product-detail-footer"> <button class="footer-btn add-to-cart-detail-btn">Add to Cart</button> <button class="footer-btn buy-now-btn">Buy Now</button> </div>
     </div>
     <div id="cart-screen" class="screen">
-      <div class="header"> <span class="back-btn" id="cart-back-btn">‹</span> <span id="cart-title">购物车(0)</span> <span class="action-btn" id="clear-cart-btn">清空</span> </div>
+      <div class="header"> <span class="back-btn" id="cart-back-btn">‹</span> <span id="cart-title">Cart(0)</span> <span class="action-btn" id="clear-cart-btn">Clear</span> </div>
       <div id="cart-items-list" class="list-container"> </div>
-      <div id="cart-footer"> <label class="select-all-label"><input type="checkbox" id="select-all-cart-items"> 全选</label>
+      <div id="cart-footer"> <label class="select-all-label"><input type="checkbox" id="select-all-cart-items"> Select All</label>
         <div class="cart-summary">
-          <div id="cart-total">合计: ¥0.00</div> <span class="cart-subtext">不含运费</span>
-        </div> <button id="checkout-btn">结算(0)</button>
+          <div id="cart-total">Total: ¥0.00</div> <span class="cart-subtext">Excluding Shipping</span>
+        </div> <button id="checkout-btn">Checkout(0)</button>
       </div>
     </div>
     <div id="product-editor-modal" class="modal">
       <div class="modal-content" style="height: 85%;">
-        <div class="modal-header"> <span id="product-editor-title">添加商品</span> </div>
+        <div class="modal-header"> <span id="product-editor-title">Add Product</span> </div>
         <div class="modal-body">
-          <div class="form-group"> <label>商品图片</label>
-            <div class="avatar-upload"> <img id="product-image-preview" src="https://s3plus.meituan.net/opapisdk/op_ticket_885190757_1756206115802_qdqqd_0c99bh.jpeg"> <button onclick="document.getElementById('product-image-input').click()">上传图片</button> <input type="file" id="product-image-input"
+          <div class="form-group"> <label>Product Image</label>
+            <div class="avatar-upload"> <img id="product-image-preview" src="https://s3plus.meituan.net/opapisdk/op_ticket_885190757_1756206115802_qdqqd_0c99bh.jpeg"> <button onclick="document.getElementById('product-image-input').click()">Upload Image</button> <input type="file" id="product-image-input"
                 accept="image/*" hidden> </div>
           </div>
-          <div class="form-group"> <label for="product-name-input">商品名称</label> <input type="text" id="product-name-input"> </div>
-          <div class="form-group"> <label for="product-category-select">商品分类</label>
-            <div style="display: flex; align-items: center; gap: 10px;"> <select id="product-category-select" style="flex-grow: 1;"></select> <button id="manage-product-categories-btn" class="form-button-secondary" style="margin-top: 0; padding: 12px;">管理</button> </div>
+          <div class="form-group"> <label for="product-name-input">Product Name</label> <input type="text" id="product-name-input"> </div>
+          <div class="form-group"> <label for="product-category-select">Product Category</label>
+            <div style="display: flex; align-items: center; gap: 10px;"> <select id="product-category-select" style="flex-grow: 1;"></select> <button id="manage-product-categories-btn" class="form-button-secondary" style="margin-top: 0; padding: 12px;">Manage</button> </div>
           </div>
-          <div class="form-group"> <label for="product-price-input">默认价格 (元)</label> <input type="number" id="product-price-input" min="0" step="0.01"> </div>
-          <div class="form-group"> <label for="product-description-input">商品描述</label> <textarea id="product-description-input" rows="3" placeholder="详细介绍一下这个商品..."></textarea> </div>
+          <div class="form-group"> <label for="product-price-input">Default Price (¥)</label> <input type="number" id="product-price-input" min="0" step="0.01"> </div>
+          <div class="form-group"> <label for="product-description-input">Product Description</label> <textarea id="product-description-input" rows="3" placeholder="Describe this product in detail..."></textarea> </div>
           <hr style="opacity: 0.2; margin: 20px 0;">
-          <div class="form-group"> <label>商品款式</label>
-            <p style="font-size: 12px; color: #888; margin-top: -5px; margin-bottom: 10px;">如果没有添加任何款式，将使用上面的默认价格。</p>
-            <div id="product-variations-container" style="display: flex; flex-direction: column; gap: 15px;"> </div> <button id="add-product-variation-btn" class="form-button form-button-secondary" style="margin-top: 15px;">+ 添加新的一款</button>
+          <div class="form-group"> <label>Product Variations</label>
+            <p style="font-size: 12px; color: #888; margin-top: -5px; margin-bottom: 10px;">If no variations are added, the default price above will be used.</p>
+            <div id="product-variations-container" style="display: flex; flex-direction: column; gap: 15px;"> </div> <button id="add-product-variation-btn" class="form-button form-button-secondary" style="margin-top: 15px;">+ Add New Variation</button>
           </div>
         </div>
-        <div class="modal-footer"> <button class="cancel" id="cancel-product-editor-btn"data-lang-key="cancel">取消</button> <button class="save" id="save-product-btn"data-lang-key="save">保存</button> </div>
+        <div class="modal-footer"> <button class="cancel" id="cancel-product-editor-btn"data-lang-key="cancel">Cancel</button> <button class="save" id="save-product-btn"data-lang-key="save">Save</button> </div>
       </div>
     </div>
     <div id="gift-receipt-modal" class="modal">
       <div class="modal-content">
-        <div class="modal-header"> <span>购物小票</span> </div>
+        <div class="modal-header"> <span>Gift Receipt</span> </div>
         <div class="modal-body" id="gift-receipt-body"> </div>
-        <div class="modal-footer"> <button class="save" id="close-receipt-btn" style="width:100%;">关闭</button> </div>
+        <div class="modal-footer"> <button class="save" id="close-receipt-btn" style="width:100%;">Close</button> </div>
       </div>
     </div>
   </div>
   </div> <input type="file" id="import-card-input" accept=".json,.png" style="display: none;"> <input type="file" id="import-world-book-input" accept=".json" style="display: none;">
   <div id="persona-library-modal" class="modal">
     <div class="modal-content">
-      <div class="modal-header"><span>我的人设库</span><button id="add-persona-preset-btn" class="action-button"data-lang-key="add">添加</button></div>
+      <div class="modal-header"><span>My Persona Library</span><button id="add-persona-preset-btn" class="action-button"data-lang-key="add">Add</button></div>
       <div class="modal-body">
         <div id="persona-library-grid"></div>
       </div>
-      <div class="modal-footer"><button class="cancel" id="close-persona-library-btn">关闭</button></div>
+      <div class="modal-footer"><button class="cancel" id="close-persona-library-btn">Close</button></div>
     </div>
   </div>
   <div id="persona-editor-modal" class="modal">
     <div class="modal-content">
-      <div class="modal-header"><span id="persona-editor-title">添加人设预设</span></div>
+      <div class="modal-header"><span id="persona-editor-title">Add Persona Preset</span></div>
       <div class="modal-body">
-        <div class="form-group"><label>预设头像</label>
-          <div class="avatar-upload"><img id="preset-avatar-preview"><button onclick="document.getElementById('preset-avatar-input').click()">上传头像</button><input type="file" id="preset-avatar-input" accept="image/*"></div>
+        <div class="form-group"><label>Preset Avatar</label>
+          <div class="avatar-upload"><img id="preset-avatar-preview"><button onclick="document.getElementById('preset-avatar-input').click()">Upload Avatar</button><input type="file" id="preset-avatar-input" accept="image/*"></div>
         </div>
-        <div class="form-group"><label for="preset-persona-input">预设人设</label><textarea id="preset-persona-input" rows="4" placeholder="在此输入这个人设的详细设定..."></textarea></div>
+        <div class="form-group"><label for="preset-persona-input">Preset Persona</label><textarea id="preset-persona-input" rows="4" placeholder="Enter the detailed settings for this persona..."></textarea></div>
       </div>
-      <div class="modal-footer"><button class="cancel" id="cancel-persona-editor-btn"data-lang-key="cancel">取消</button><button class="save" id="save-persona-preset-btn"data-lang-key="save">保存</button></div>
+      <div class="modal-footer"><button class="cancel" id="cancel-persona-editor-btn"data-lang-key="cancel">Cancel</button><button class="save" id="save-persona-preset-btn"data-lang-key="save">Save</button></div>
     </div>
   </div>
   <div id="member-settings-modal" class="modal">
     <div class="modal-content">
-      <div class="modal-header"><span data-lang-key="edit">编辑群成员</span></div>
+      <div class="modal-header"><span data-lang-key="edit">Edit Member</span></div>
       <div class="modal-body">
-        <div class="form-group"><label for="member-name-input">名字</label><input type="text" id="member-name-input"></div>
-        <div class="form-group"><label for="member-persona-input">人设</label><textarea id="member-persona-input" rows="4"></textarea></div>
-        <div class="form-group"><label>头像</label>
-          <div class="avatar-upload"><img id="member-avatar-preview"><button onclick="document.getElementById('member-avatar-input').click()">上传头像</button><button class="change-frame-btn" data-type="member">更换头像框</button><input type="file" id="member-avatar-input" accept="image/*"></div>
+        <div class="form-group"><label for="member-name-input">Name</label><input type="text" id="member-name-input"></div>
+        <div class="form-group"><label for="member-persona-input">Persona</label><textarea id="member-persona-input" rows="4"></textarea></div>
+        <div class="form-group"><label>Avatar</label>
+          <div class="avatar-upload"><img id="member-avatar-preview"><button onclick="document.getElementById('member-avatar-input').click()">Upload Avatar</button><button class="change-frame-btn" data-type="member">Change Frame</button><input type="file" id="member-avatar-input" accept="image/*"></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="cancel" id="cancel-member-settings-btn"data-lang-key="cancel">取消</button><button class="save" id="save-member-settings-btn"data-lang-key="save">保存</button></div>
+      <div class="modal-footer"><button class="cancel" id="cancel-member-settings-btn"data-lang-key="cancel">Cancel</button><button class="save" id="save-member-settings-btn"data-lang-key="save">Save</button></div>
     </div>
   </div>
   <div id="custom-modal-overlay">
     <div id="custom-modal">
       <div class="custom-modal-header" id="custom-modal-title"></div>
       <div class="custom-modal-body" id="custom-modal-body"></div>
-      <div class="custom-modal-footer"> <button id="custom-modal-cancel"data-lang-key="cancel">取消</button> <button id="custom-modal-confirm" class="confirm-btn"data-lang-key="confirm">确定</button> </div>
+      <div class="custom-modal-footer"> <button id="custom-modal-cancel"data-lang-key="cancel">Cancel</button> <button id="custom-modal-confirm" class="confirm-btn"data-lang-key="confirm">Confirm</button> </div>
     </div>
   </div>
   <div id="preset-actions-modal" class="modal">
     <div id="custom-modal" style="width: 250px;">
-      <div class="custom-modal-footer"> <button id="preset-action-edit" data-lang-key="edit">编辑预设</button> <button id="preset-action-delete" class="btn-danger">删除预设</button> <button id="preset-action-cancel" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">取消</button> </div>
+      <div class="custom-modal-footer"> <button id="preset-action-edit" data-lang-key="edit">Edit Preset</button> <button id="preset-action-delete" class="btn-danger">Delete Preset</button> <button id="preset-action-cancel" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">Cancel</button> </div>
     </div>
   </div>
   <div id="transfer-modal">
     <div class="transfer-content">
-      <div class="transfer-header">给Ta一个惊喜！</div>
-      <div class="transfer-input-group"> <label for="transfer-amount">转账金额</label> <input type="number" id="transfer-amount" placeholder="0.00" min="0" step="0.01"> </div>
-      <div class="transfer-input-group"> <label for="transfer-note">备注 (可选)</label> <input type="text" id="transfer-note" placeholder="留下你的小心思~" maxlength="20"> </div>
-      <div class="transfer-actions"> <button id="transfer-cancel-btn" data-lang-key="cancel">取消</button> <button id="transfer-confirm-btn">确认转账</button> </div>
+      <div class="transfer-header">Give Them a Surprise!</div>
+      <div class="transfer-input-group"> <label for="transfer-amount">Transfer Amount</label> <input type="number" id="transfer-amount" placeholder="0.00" min="0" step="0.01"> </div>
+      <div class="transfer-input-group"> <label for="transfer-note">Note (Optional)</label> <input type="text" id="transfer-note" placeholder="Leave your little thought~" maxlength="20"> </div>
+      <div class="transfer-actions"> <button id="transfer-cancel-btn" data-lang-key="cancel">Cancel</button> <button id="transfer-confirm-btn">Confirm Transfer</button> </div>
     </div>
   </div>
   <div id="battery-alert-modal">
@@ -3096,46 +3096,46 @@
   </div>
   <div id="waimai-request-modal" class="modal">
     <div class="modal-content" style="width: 290px;">
-      <div class="modal-header"> <span>发起外卖订单</span> </div>
+      <div class="modal-header"> <span>Initiate Waimai Order</span> </div>
       <div class="modal-body">
-        <div class="form-group"> <label for="waimai-product-info">商品信息</label> <input type="text" id="waimai-product-info" placeholder="例如：一杯杨枝甘露"> </div>
-        <div class="form-group"> <label for="waimai-amount">订单金额 (元)</label> <input type="number" id="waimai-amount" placeholder="例如：21" min="0" step="0.01"> </div>
+        <div class="form-group"> <label for="waimai-product-info">Product Information</label> <input type="text" id="waimai-product-info" placeholder="e.g., A cup of Yangzhi Ganlu"> </div>
+        <div class="form-group"> <label for="waimai-amount">Order Amount (CNY)</label> <input type="number" id="waimai-amount" placeholder="e.g., 21" min="0" step="0.01"> </div>
       </div>
-      <div class="modal-footer"> <button class="save" id="waimai-order-for-ai-btn">为TA点单</button> <button class="save" id="waimai-confirm-btn">发起请求</button> </div>
+      <div class="modal-footer"> <button class="save" id="waimai-order-for-ai-btn">Order for Them</button> <button class="save" id="waimai-confirm-btn">Initiate Request</button> </div>
     </div>
   </div>
   <div id="create-countdown-modal" class="modal">
     <div class="modal-content" style="height: auto;">
-      <div class="modal-header"> <span>新建约定</span> </div>
+      <div class="modal-header"> <span>Create Countdown</span> </div>
       <div class="modal-body">
-        <div class="form-group"> <label for="countdown-title-input">约定标题</label> <input type="text" id="countdown-title-input" placeholder="例如：我的生日"> </div>
-        <div class="form-group"> <label for="countdown-date-input">约定日期与时间</label> <input type="datetime-local" id="countdown-date-input"> </div>
+        <div class="form-group"> <label for="countdown-title-input">Countdown Title</label> <input type="text" id="countdown-title-input" placeholder="e.g., My Birthday"> </div>
+        <div class="form-group"> <label for="countdown-date-input">Countdown Date & Time</label> <input type="datetime-local" id="countdown-date-input"> </div>
       </div>
-      <div class="modal-footer"> <button class="cancel" id="cancel-create-countdown-btn"data-lang-key="cancel">取消</button> <button class="save" id="confirm-create-countdown-btn"data-lang-key="save">保存约定</button> </div>
+      <div class="modal-footer"> <button class="cancel" id="cancel-create-countdown-btn"data-lang-key="cancel">Cancel</button> <button class="save" id="confirm-create-countdown-btn"data-lang-key="save">Save Countdown</button> </div>
     </div>
   </div>
   <div id="red-packet-modal" class="modal">
     <div class="modal-content" style="width: 300px; height: auto;">
-      <div class="modal-header"> <span>发红包</span> </div>
+      <div class="modal-header"> <span>Send Red Packet</span> </div>
       <div class="modal-body" style="padding: 0;">
         <div class="frame-tabs">
-          <div id="rp-tab-group" class="frame-tab active">拼手气红包</div>
-          <div id="rp-tab-direct" class="frame-tab">专属红包</div>
+          <div id="rp-tab-group" class="frame-tab active">Lucky Red Packet</div>
+          <div id="rp-tab-direct" class="frame-tab">Exclusive Red Packet</div>
         </div>
         <div id="rp-content-group" class="frame-content" style="padding: 20px 15px;">
-          <div class="form-group"> <label>总金额 (元)</label> <input type="number" id="rp-group-amount" placeholder="0.00"> </div>
-          <div class="form-group"> <label>红包个数</label> <input type="number" id="rp-group-count" placeholder="填写红包个数"> </div>
-          <div class="form-group"> <label>祝福语</label> <input type="text" id="rp-group-greeting" placeholder="恭喜发财，大吉大利！"> </div>
-          <p id="rp-group-total" style="text-align: center; font-size: 24px; font-weight: bold; margin: 10px 0;">¥ 0.00</p> <button id="send-group-packet-btn" class="form-button">塞钱进红包</button>
+          <div class="form-group"> <label>Total Amount (CNY)</label> <input type="number" id="rp-group-amount" placeholder="0.00"> </div>
+          <div class="form-group"> <label>Number of Red Packets</label> <input type="number" id="rp-group-count" placeholder="Enter the number of red packets"> </div>
+          <div class="form-group"> <label>Greeting</label> <input type="text" id="rp-group-greeting" placeholder="Congratulations and prosperity!"> </div>
+          <p id="rp-group-total" style="text-align: center; font-size: 24px; font-weight: bold; margin: 10px 0;">¥ 0.00</p> <button id="send-group-packet-btn" class="form-button">Fill Red Packet</button>
         </div>
         <div id="rp-content-direct" class="frame-content" style="display: none; padding: 20px 15px;">
-          <div class="form-group"> <label>发送给</label> <select id="rp-direct-receiver"></select> </div>
-          <div class="form-group"> <label>金额 (元)</label> <input type="number" id="rp-direct-amount" placeholder="0.00"> </div>
-          <div class="form-group"> <label>祝福语</label> <input type="text" id="rp-direct-greeting" placeholder="恭喜发财，大吉大利！"> </div>
-          <p id="rp-direct-total" style="text-align: center; font-size: 24px; font-weight: bold; margin: 10px 0;">¥ 0.00</p> <button id="send-direct-packet-btn" class="form-button">塞钱进红包</button>
+          <div class="form-group"> <label>Send To</label> <select id="rp-direct-receiver"></select> </div>
+          <div class="form-group"> <label>Amount (CNY)</label> <input type="number" id="rp-direct-amount" placeholder="0.00"> </div>
+          <div class="form-group"> <label>Greeting</label> <input type="text" id="rp-direct-greeting" placeholder="Congratulations and prosperity!"> </div>
+          <p id="rp-direct-total" style="text-align: center; font-size: 24px; font-weight: bold; margin: 10px 0;">¥ 0.00</p> <button id="send-direct-packet-btn" class="form-button">Fill Red Packet</button>
         </div>
       </div>
-      <div class="modal-footer" style="justify-content: center;"> <button class="cancel" id="cancel-red-packet-btn" style="width: 100%;"data-lang-key="cancel">取消</button> </div>
+      <div class="modal-footer" style="justify-content: center;"> <button class="cancel" id="cancel-red-packet-btn" style="width: 100%;"data-lang-key="cancel">Cancel</button> </div>
     </div>
   </div>
   <div id="red-packet-details-modal" class="modal">
@@ -3143,213 +3143,213 @@
       <div class="modal-header" style="background-color: #F96259; color: white; border-bottom: none; padding-bottom: 5px;">
         <div style="text-align: center; width: 100%;">
           <div id="rp-details-sender" style="font-size: 16px;"></div>
-          <div style="font-size: 13px; opacity: 0.8;">的红包</div>
+          <div style="font-size: 13px; opacity: 0.8;">'s Red Packet</div>
         </div>
       </div>
       <div class="modal-body" style="padding: 15px;">
         <p id="rp-details-greeting" style="text-align: center; font-size: 20px; color: #333; margin: 0 0 20px 0;"></p>
-        <div id="rp-details-my-amount" style="text-align: center; display: none; margin-bottom: 20px;"> <span style="font-size: 40px; font-weight: bold; color: #E44D44;">0.00</span> <span style="font-size: 18px; color: #E44D44;">元</span> </div>
+        <div id="rp-details-my-amount" style="text-align: center; display: none; margin-bottom: 20px;"> <span style="font-size: 40px; font-weight: bold; color: #E44D44;">0.00</span> <span style="font-size: 18px; color: #E44D44;">CNY</span> </div>
         <div id="rp-details-summary" style="font-size: 13px; color: #8a8a8a; border-top: 1px solid #e0e0e0; padding-top: 10px;"></div>
         <div id="rp-details-list" style="max-height: 150px; overflow-y: auto; margin-top: 10px;"> </div>
       </div>
-      <div class="modal-footer"> <button class="save" id="close-rp-details-btn" style="width: 100%;">关闭</button> </div>
+      <div class="modal-footer"> <button class="save" id="close-rp-details-btn" style="width: 100%;">Close</button> </div>
     </div>
   </div>
   <div id="create-poll-modal" class="modal">
     <div class="modal-content" style="width: 300px; height: auto;">
-      <div class="modal-header"> <span>发起投票</span> </div>
+      <div class="modal-header"> <span>Create Poll</span> </div>
       <div class="modal-body">
-        <div class="form-group"> <label for="poll-question-input">投票问题</label> <textarea id="poll-question-input" rows="2" placeholder="例如：今晚我们看什么电影？"></textarea> </div>
-        <div class="form-group"> <label>投票选项 (至少2项)</label>
-          <div id="poll-options-container" style="display: flex; flex-direction: column; gap: 8px;"> </div> <button id="add-poll-option-btn" class="form-button form-button-secondary" style="margin-top: 12px;">+ 添加选项</button>
+        <div class="form-group"> <label for="poll-question-input">Poll Question</label> <textarea id="poll-question-input" rows="2" placeholder="e.g., What movie should we watch tonight?"></textarea> </div>
+        <div class="form-group"> <label>Poll Options (at least 2)</label>
+          <div id="poll-options-container" style="display: flex; flex-direction: column; gap: 8px;"> </div> <button id="add-poll-option-btn" class="form-button form-button-secondary" style="margin-top: 12px;">+ Add Option</button>
         </div>
       </div>
-      <div class="modal-footer"> <button class="cancel" id="cancel-create-poll-btn" data-lang-key="cancel">取消</button> <button class="save" id="confirm-create-poll-btn">发起投票</button> </div>
+      <div class="modal-footer"> <button class="cancel" id="cancel-create-poll-btn" data-lang-key="cancel">Cancel</button> <button class="save" id="confirm-create-poll-btn">Create Poll</button> </div>
     </div>
   </div>
   <div id="ai-avatar-library-modal" class="modal">
     <div class="modal-content" style="height: 70%;">
-      <div class="modal-header"> <span id="ai-avatar-library-title">对方的头像库</span>
-        <div class="header-actions"> <button id="add-ai-avatar-batch-btn" class="action-button">批量</button> <button id="add-ai-avatar-url-btn" class="action-button">URL</button> <button id="add-ai-avatar-upload-btn" class="action-button">上传</button> </div>
+      <div class="modal-header"> <span id="ai-avatar-library-title">AI Avatar Library</span>
+        <div class="header-actions"> <button id="add-ai-avatar-batch-btn" class="action-button">Batch</button> <button id="add-ai-avatar-url-btn" class="action-button">URL</button> <button id="add-ai-avatar-upload-btn" class="action-button">Upload</button> </div>
       </div>
       <div class="modal-body" style="padding: 15px;">
         <div id="ai-avatar-library-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 15px;"> </div>
       </div>
-      <div class="modal-footer"> <button class="save" id="close-ai-avatar-library-btn" style="width: 100%;">关闭</button> </div>
+      <div class="modal-footer"> <button class="save" id="close-ai-avatar-library-btn" style="width: 100%;">Close</button> </div>
     </div>
   </div>
   <div id="my-avatar-library-modal" class="modal">
     <div class="modal-content" style="height: 70%;">
-      <div class="modal-header"> <span id="my-avatar-library-title">我的头像库</span>
-        <div class="header-actions"> <button id="add-my-avatar-batch-btn" class="action-button">批量</button> <button id="add-my-avatar-url-btn" class="action-button">URL</button> <button id="add-my-avatar-upload-btn" class="action-button">上传</button> </div>
+      <div class="modal-header"> <span id="my-avatar-library-title">My Avatar Library</span>
+        <div class="header-actions"> <button id="add-my-avatar-batch-btn" class="action-button">Batch</button> <button id="add-my-avatar-url-btn" class="action-button">URL</button> <button id="add-my-avatar-upload-btn" class="action-button">Upload</button> </div>
       </div>
       <div class="modal-body" style="padding: 15px;">
         <div id="my-avatar-library-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 15px;"> </div>
       </div>
-      <div class="modal-footer"> <button class="save" id="close-my-avatar-library-btn" style="width: 100%;">关闭</button> </div>
+      <div class="modal-footer"> <button class="save" id="close-my-avatar-library-btn" style="width: 100%;">Close</button> </div>
     </div>
   </div>
   <div id="group-avatar-library-modal" class="modal">
     <div class="modal-content" style="height: 70%;">
-      <div class="modal-header"> <span id="group-avatar-library-title">群头像库</span>
-        <div class="header-actions"> <button id="add-group-avatar-batch-btn" class="action-button">批量</button> <button id="add-group-avatar-url-btn" class="action-button">URL</button> <button id="add-group-avatar-upload-btn" class="action-button">上传</button> </div>
+      <div class="modal-header"> <span id="group-avatar-library-title">Group Avatar Library</span>
+        <div class="header-actions"> <button id="add-group-avatar-batch-btn" class="action-button">Batch</button> <button id="add-group-avatar-url-btn" class="action-button">URL</button> <button id="add-group-avatar-upload-btn" class="action-button">Upload</button> </div>
       </div>
       <div class="modal-body" style="padding: 15px;">
         <div id="group-avatar-library-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 15px;"> </div>
       </div>
-      <div class="modal-footer"> <button class="save" id="close-group-avatar-library-btn" style="width: 100%;">关闭</button> </div>
+      <div class="modal-footer"> <button class="save" id="close-group-avatar-library-btn" style="width: 100%;">Close</button> </div>
     </div>
   </div>
   <div id="chat-list-actions-modal" class="modal">
     <div id="custom-modal" style="width: 250px;">
-      <div class="custom-modal-footer"> <button id="chat-list-action-pin"></button> <button id="chat-list-action-delete" class="btn-danger">删除聊天</button> <button id="chat-list-action-cancel" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">取消</button> </div>
+      <div class="custom-modal-footer"> <button id="chat-list-action-pin"></button> <button id="chat-list-action-delete" class="btn-danger">Delete Chat</button> <button id="chat-list-action-cancel" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">Cancel</button> </div>
     </div>
   </div>
   <div id="share-link-modal" class="modal">
     <div class="modal-content" style="width: 300px; height: auto;">
-      <div class="modal-header"> <span>分享链接</span> </div>
+      <div class="modal-header"> <span>Share Link</span> </div>
       <div class="modal-body">
-        <div class="form-group"> <label for="link-title-input">标题</label> <input type="text" id="link-title-input" placeholder="输入文章或链接的标题"> </div>
-        <div class="form-group"> <label for="link-description-input">摘要 (可选)</label> <textarea id="link-description-input" rows="2" placeholder="简单描述一下链接内容"></textarea> </div>
-        <div class="form-group"> <label for="link-source-input">来源名称 (可选)</label> <input type="text" id="link-source-input" placeholder="例如：知乎日报、B站"> </div>
-        <div class="form-group"> <label for="link-content-input">完整内容 (可选，用于浏览器内显示)</label> <textarea id="link-content-input" rows="4" placeholder="粘贴或输入完整的文章内容"></textarea> </div>
+        <div class="form-group"> <label for="link-title-input">Title</label> <input type="text" id="link-title-input" placeholder="Enter the title of the article or link"> </div>
+        <div class="form-group"> <label for="link-description-input">Description (Optional)</label> <textarea id="link-description-input" rows="2" placeholder="Briefly describe the content of the link"></textarea> </div>
+        <div class="form-group"> <label for="link-source-input">Source Name (Optional)</label> <input type="text" id="link-source-input" placeholder="e.g., Zhihu Daily, Bilibili"> </div>
+        <div class="form-group"> <label for="link-content-input">Full Content (Optional, for in-browser display)</label> <textarea id="link-content-input" rows="4" placeholder="Paste or enter the full content of the article"></textarea> </div>
       </div>
-      <div class="modal-footer"> <button class="cancel" id="cancel-share-link-btn"data-lang-key="cancel">取消</button> <button class="save" id="confirm-share-link-btn">分享</button> </div>
+      <div class="modal-footer"> <button class="cancel" id="cancel-share-link-btn"data-lang-key="cancel">Cancel</button> <button class="save" id="confirm-share-link-btn">Share</button> </div>
     </div>
   </div>
   <div id="transfer-actions-modal" class="modal">
     <div class="transfer-actions-content">
-      <div class="transfer-actions-header">请选择操作</div>
+      <div class="transfer-actions-header">Please choose an action</div>
       <div class="transfer-actions-body">
-        <p>你收到了来自 <strong id="transfer-sender-name"></strong> 的一笔转账。</p>
+        <p>You have received a transfer from <strong id="transfer-sender-name"></strong>.</p>
       </div>
-      <div class="transfer-actions-footer"> <button id="transfer-action-decline" class="action-btn decline">残忍拒绝</button> <button id="transfer-action-accept" class="action-btn accept">开心收下</button> </div> <button id="transfer-action-cancel" class="cancel-btn">×</button>
+      <div class="transfer-actions-footer"> <button id="transfer-action-decline" class="action-btn decline">Decline</button> <button id="transfer-action-accept" class="action-btn accept">Accept</button> </div> <button id="transfer-action-cancel" class="cancel-btn">×</button>
     </div>
   </div>
   <div id="call-transcript-modal" class="modal">
     <div class="modal-content" style="height: 70%;">
-      <div class="modal-header"> <span id="transcript-modal-title">通话详情</span> </div>
+      <div class="modal-header"> <span id="transcript-modal-title">Call Details</span> </div>
       <div class="modal-body" id="call-transcript-modal-body" style="background-color: #f0f2f5;"> </div>
-      <div class="modal-footer"> <button class="cancel" id="delete-transcript-btn" style="background-color: #ff3b30; color: white; border-color: #ff3b30;">删除记录</button> <button class="save" id="manual-summarize-btn" style="background-color: #ffc107; border-color: #ffc107;">手动总结</button>
-        <button class="save" id="close-call-transcript-btn" style="width: 100%;">关闭</button>
+      <div class="modal-footer"> <button class="cancel" id="delete-transcript-btn" style="background-color: #ff3b30; color: white; border-color: #ff3b30;">Delete Record</button> <button class="save" id="manual-summarize-btn" style="background-color: #ffc107; border-color: #ffc107;">Manual Summary</button>
+        <button class="save" id="close-call-transcript-btn" style="width: 100%;">Close</button>
       </div>
     </div>
   </div>
   <div id="share-target-modal" class="modal">
     <div class="modal-content" style="height: 70%;">
-      <div class="modal-header"> <span>分享到...</span> </div>
+      <div class="modal-header"> <span>Share to...</span> </div>
       <div class="modal-body" id="share-target-list" style="padding: 0;"> </div>
-      <div class="modal-footer"> <button class="cancel" id="cancel-share-target-btn"data-lang-key="cancel">取消</button> <button class="save" id="confirm-share-target-btn">确认分享</button> </div>
+      <div class="modal-footer"> <button class="cancel" id="cancel-share-target-btn"data-lang-key="cancel">Cancel</button> <button class="save" id="confirm-share-target-btn">Confirm Share</button> </div>
     </div>
   </div>
   <div id="shared-history-viewer-modal" class="modal">
     <div class="modal-content" style="height: 80%;">
-      <div class="modal-header"> <span id="shared-history-viewer-title">聊天记录</span> </div>
+      <div class="modal-header"> <span id="shared-history-viewer-title">Chat History</span> </div>
       <div class="modal-body" id="shared-history-viewer-content" style="background-color: #f0f2f5;"> </div>
-      <div class="modal-footer"> <button class="save" id="close-shared-history-viewer-btn" style="width:100%;">关闭</button> </div>
+      <div class="modal-footer"> <button class="save" id="close-shared-history-viewer-btn" style="width:100%;">Close</button> </div>
     </div>
   </div>
   <div id="world-book-category-manager-modal" class="modal">
     <div class="modal-content" style="height: 60%;">
-      <div class="modal-header"> <span>管理世界书分类</span> </div>
+      <div class="modal-header"> <span>Manage World Book Categories</span> </div>
       <div class="modal-body">
-        <div class="form-group"> <label>新建分类</label>
-          <div style="display: flex; gap: 10px;"> <input type="text" id="new-category-name-input" placeholder="输入分类名..." style="flex-grow: 1;"> <button id="add-new-category-btn" class="form-button" style="width: auto; margin-top: 0; padding: 0 15px;"data-lang-key="add">添加</button> </div>
+        <div class="form-group"> <label>New Category</label>
+          <div style="display: flex; gap: 10px;"> <input type="text" id="new-category-name-input" placeholder="Enter category name..." style="flex-grow: 1;"> <button id="add-new-category-btn" class="form-button" style="width: auto; margin-top: 0; padding: 0 15px;"data-lang-key="add">Add</button> </div>
         </div>
         <hr style="opacity: 0.2;">
         <div id="existing-categories-list" style="display: flex; flex-direction: column; gap: 10px;"> </div>
       </div>
-      <div class="modal-footer"> <button class="save" id="close-category-manager-btn" style="width: 100%;"data-lang-key="done">完成</button> </div>
+      <div class="modal-footer"> <button class="save" id="close-category-manager-btn" style="width: 100%;"data-lang-key="done">Done</button> </div>
     </div>
   </div>
   <div id="announcement-board-modal" class="modal">
     <div class="modal-content">
-      <div class="modal-header"> <span>群公告板</span> </div>
+      <div class="modal-header"> <span>Announcement Board</span> </div>
       <div id="announcement-board-content"> </div>
-      <div class="modal-footer"> <button class="save" id="close-announcement-board-btn" style="width: 100%;">关闭</button> </div>
+      <div class="modal-footer"> <button class="save" id="close-announcement-board-btn" style="width: 100%;">Close</button> </div>
     </div>
   </div>
   <div id="announcement-actions-modal" class="modal">
     <div id="custom-modal" style="width: 250px;">
-      <div class="custom-modal-footer"> <button id="announcement-action-pin">置顶公告</button> <button id="announcement-action-delete" class="btn-danger">删除公告</button> <button id="announcement-action-cancel" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">取消</button> </div>
+      <div class="custom-modal-footer"> <button id="announcement-action-pin">Pin Announcement</button> <button id="announcement-action-delete" class="btn-danger">Delete Announcement</button> <button id="announcement-action-cancel" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">Cancel</button> </div>
     </div>
   </div>
   <div id="group-management-modal" class="modal">
     <div class="modal-content" style="height: 60%;">
-      <div class="modal-header"> <span>管理好友分组</span> </div>
+      <div class="modal-header"> <span>Manage Friend Groups</span> </div>
       <div class="modal-body">
-        <div class="form-group"> <label>新建分组</label>
-          <div style="display: flex; gap: 10px;"> <input type="text" id="new-group-name-input" placeholder="输入分组名..." style="flex-grow: 1;"> <button id="add-new-group-btn" class="form-button" style="width: auto; margin-top: 0; padding: 0 15px;"data-lang-key="add">添加</button> </div>
+        <div class="form-group"> <label>New Group</label>
+          <div style="display: flex; gap: 10px;"> <input type="text" id="new-group-name-input" placeholder="Enter group name..." style="flex-grow: 1;"> <button id="add-new-group-btn" class="form-button" style="width: auto; margin-top: 0; padding: 0 15px;"data-lang-key="add">Add</button> </div>
         </div>
         <hr style="opacity: 0.2;">
         <div id="existing-groups-list" style="display: flex; flex-direction: column; gap: 10px;"> </div>
       </div>
-      <div class="modal-footer"> <button class="save" id="close-group-manager-btn" style="width: 100%;"data-lang-key="done">完成</button> </div>
+      <div class="modal-footer"> <button class="save" id="close-group-manager-btn" style="width: 100%;"data-lang-key="done">Done</button> </div>
     </div>
   </div>
   <div id="message-actions-modal" class="modal">
     <div id="custom-modal" style="width: 250px;">
-      <div class="custom-modal-footer"> <button id="edit-message-btn" data-lang-key="edit">编辑消息</button> <button id="copy-message-btn">复制文本</button> <button id="copy-timestamp-btn">复制时间戳</button> <button id="recall-message-btn">撤回</button> <button id="publish-to-announcement-btn" style="display: none;">发布到公告板</button>
-        <button id="quote-message-btn">引用</button> <button id="select-message-btn">进入多选</button> <button id="cancel-message-action-btn" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">取消</button> </div>
+      <div class="custom-modal-footer"> <button id="edit-message-btn" data-lang-key="edit">Edit Message</button> <button id="copy-message-btn">Copy Text</button> <button id="copy-timestamp-btn">Copy Timestamp</button> <button id="recall-message-btn">Recall</button> <button id="publish-to-announcement-btn" style="display: none;">Publish to Announcement Board</button>
+        <button id="quote-message-btn">Quote</button> <button id="select-message-btn">Enter Multi-Select</button> <button id="cancel-message-action-btn" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">Cancel</button> </div>
     </div>
   </div>
   <div id="post-actions-modal" class="modal">
     <div id="custom-modal" style="width: 250px;">
-      <div class="custom-modal-footer"> <button id="edit-post-btn" data-lang-key="edit">编辑动态</button> <button id="copy-post-btn">复制内容</button> <button id="cancel-post-action-btn"data-lang-key="cancel">取消</button> </div>
+      <div class="custom-modal-footer"> <button id="edit-post-btn" data-lang-key="edit">Edit Post</button> <button id="copy-post-btn">Copy Content</button> <button id="cancel-post-action-btn"data-lang-key="cancel">Cancel</button> </div>
     </div>
   </div>
   <div id="message-editor-modal" class="modal">
     <div class="modal-content" style="height: 75%;">
-      <div class="modal-header"> <span data-lang-key="edit">编辑与拆分消息</span> </div>
+      <div class="modal-header"> <span data-lang-key="edit">Edit and Split Message</span> </div>
       <div class="modal-body" id="message-editor-body">
-        <div id="message-editor-container"></div> <button id="add-message-editor-block-btn" class="form-button form-button-secondary" style="margin-top: 15px;"> [+] 添加下一条消息 </button>
+        <div id="message-editor-container"></div> <button id="add-message-editor-block-btn" class="form-button form-button-secondary" style="margin-top: 15px;"> [+] Add Next Message </button>
       </div>
-      <div class="modal-footer"> <button class="cancel" id="cancel-advanced-editor-btn"data-lang-key="cancel">取消</button> <button class="save" id="save-advanced-editor-btn"data-lang-key="save">保存更改</button> </div>
+      <div class="modal-footer"> <button class="cancel" id="cancel-advanced-editor-btn"data-lang-key="cancel">Cancel</button> <button class="save" id="save-advanced-editor-btn"data-lang-key="save">Save Changes</button> </div>
     </div>
   </div>
   <div id="ai-response-editor-modal" class="modal">
     <div class="modal-content" style="height: 80%;">
-      <div class="modal-header"> <span>导演剪辑室 (AI上一轮响应)</span> </div>
+      <div class="modal-header"> <span>Director's Editing Room (AI Previous Response)</span> </div>
       <div class="modal-body" id="ai-response-editor-body">
-        <div id="ai-response-editor-container" style="display: flex; flex-direction: column; gap: 15px;"></div> <button id="add-ai-response-block-btn" class="form-button form-button-secondary" style="margin-top: 15px;"> [+] 添加一个新动作 </button>
+        <div id="ai-response-editor-container" style="display: flex; flex-direction: column; gap: 15px;"></div> <button id="add-ai-response-block-btn" class="form-button form-button-secondary" style="margin-top: 15px;"> [+] Add New Action </button>
       </div>
-      <div class="modal-footer"> <button class="cancel" id="cancel-ai-response-editor-btn"data-lang-key="cancel">取消</button> <button class="save" id="save-ai-response-editor-btn">应用修改</button> </div>
+      <div class="modal-footer"> <button class="cancel" id="cancel-ai-response-editor-btn"data-lang-key="cancel">Cancel</button> <button class="save" id="save-ai-response-editor-btn">Apply Changes</button> </div>
     </div>
   </div>
   <div id="repost-modal" class="modal">
     <div id="custom-modal" style="width: 280px;">
-      <div class="custom-modal-header">转发动态</div>
-      <div class="custom-modal-body"> <textarea id="repost-comment-input" placeholder="请输入转发评论 (可选)" style="width: 100%; min-height: 60px; resize: vertical; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font-size: 16px; box-sizing: border-box;"></textarea> </div>
-      <div class="custom-modal-footer"> <button id="repost-cancel-btn"data-lang-key="cancel">取消</button> <button id="repost-confirm-btn" class="confirm-btn"data-lang-key="confirm">确定</button> </div>
+      <div class="custom-modal-header">Forward Post</div>
+      <div class="custom-modal-body"> <textarea id="repost-comment-input" placeholder="Enter repost comment (optional)" style="width: 100%; min-height: 60px; resize: vertical; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font-size: 16px; box-sizing: border-box;"></textarea> </div>
+      <div class="custom-modal-footer"> <button id="repost-cancel-btn"data-lang-key="cancel">Cancel</button> <button id="repost-confirm-btn" class="confirm-btn"data-lang-key="confirm">Confirm</button> </div>
     </div>
   </div>
   <div id="call-message-actions-modal" class="modal">
     <div id="custom-modal" style="width: 250px;">
-      <div class="custom-modal-footer"> <button id="edit-call-message-btn"data-lang-key="edit">编辑</button> <button id="delete-call-message-btn" class="btn-danger">删除</button> <button id="cancel-call-message-action-btn" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">取消</button> </div>
+      <div class="custom-modal-footer"> <button id="edit-call-message-btn"data-lang-key="edit">Edit</button> <button id="delete-call-message-btn" class="btn-danger">Delete</button> <button id="cancel-call-message-action-btn" style="margin-top: 8px; border-radius: 8px; background-color: #f0f0f0;"data-lang-key="cancel">Cancel</button> </div>
     </div>
   </div> <audio id="audio-player" style="display:none;"></audio>
   <div id="create-post-modal" class="modal">
     <div class="modal-content" style="height: auto; max-height: 90%;">
-      <div class="modal-header"> <span>发布动态</span> </div>
+      <div class="modal-header"> <span>Create Post</span> </div>
       <div class="modal-body">
-        <div class="form-group"> <textarea id="post-public-text" rows="3" placeholder="分享新鲜事...（非必填的公开文字）"></textarea> </div>
-        <div class="post-mode-switcher"> <button id="switch-to-image-mode" class="mode-btn active">上传图片</button> <button id="switch-to-text-image-mode" class="mode-btn">使用文字图</button> </div>
-        <div class="form-group"> <label>可见范围</label>
-          <div id="post-visibility-options" style="display: flex; gap: 15px; margin-bottom: 10px;"> <label><input type="radio" name="visibility" value="public" checked> 公开</label> <label><input type="radio" name="visibility" value="include"> 指定分组可见</label> </div>
+        <div class="form-group"> <textarea id="post-public-text" rows="3" placeholder="Share something new... (optional public text)"></textarea> </div>
+        <div class="post-mode-switcher"> <button id="switch-to-image-mode" class="mode-btn active">Upload Image</button> <button id="switch-to-text-image-mode" class="mode-btn">Use Text Image</button> </div>
+        <div class="form-group"> <label>Visibility</label>
+          <div id="post-visibility-options" style="display: flex; gap: 15px; margin-bottom: 10px;"> <label><input type="radio" name="visibility" value="public" checked> Public</label> <label><input type="radio" name="visibility" value="include"> Specific Groups</label> </div>
           <div id="post-visibility-groups" style="display: none; max-height: 120px; overflow-y: auto; background: #f9f9f9; padding: 10px; border-radius: 8px;"> </div>
         </div>
         <div id="image-mode-content" class="post-mode-content active">
           <div class="form-group">
-            <div id="post-image-preview-container" class="post-image-preview-container"> <img id="post-image-preview" src="" alt="图片预览"> <button id="post-remove-image-btn">×</button> </div>
-            <div class="post-image-upload-options"> <button id="post-upload-local-btn" class="form-button-secondary">本地上传</button> <button id="post-use-url-btn" class="form-button-secondary">网络URL</button> <input type="file" id="post-local-image-input" accept="image/*" hidden> </div>
+            <div id="post-image-preview-container" class="post-image-preview-container"> <img id="post-image-preview" src="" alt="Image Preview"> <button id="post-remove-image-btn">×</button> </div>
+            <div class="post-image-upload-options"> <button id="post-upload-local-btn" class="form-button-secondary">Upload from Local</button> <button id="post-use-url-btn" class="form-button-secondary">Use URL</button> <input type="file" id="post-local-image-input" accept="image/*" hidden> </div>
           </div>
-          <div id="post-image-desc-group" class="form-group" style="display: none;"> <label>图片描述 (必填，给AI看)</label> <input type="text" id="post-image-description" placeholder="简单描述图片内容，帮助AI理解"> </div>
+          <div id="post-image-desc-group" class="form-group" style="display: none;"> <label>Image Description (Required for AI)</label> <input type="text" id="post-image-description" placeholder="Briefly describe the image to help AI understand"> </div>
         </div>
         <div id="text-image-mode-content" class="post-mode-content">
-          <div class="form-group"> <label>文字图 (给AI理解用的描述，点击图片后可见)</label> <textarea id="post-hidden-text" rows="4" placeholder="在这里写下图片描述..."></textarea> </div>
+          <div class="form-group"> <label>Text Image (Description for AI, visible after clicking the image)</label> <textarea id="post-hidden-text" rows="4" placeholder="Write the image description here..."></textarea> </div>
         </div>
       </div>
-      <div class="modal-footer"> <button class="cancel" id="cancel-create-post-btn"data-lang-key="cancel">取消</button> <button class="save" id="confirm-create-post-btn">发布</button> </div>
+      <div class="modal-footer"> <button class="cancel" id="cancel-create-post-btn"data-lang-key="cancel">Cancel</button> <button class="save" id="confirm-create-post-btn">Post</button> </div>
     </div>
   </div> <input type="file" id="ai-avatar-upload-input" accept="image/*" hidden> <input type="file" id="group-avatar-upload-input" accept="image/*" hidden>
   <div id="qzone-sticker-panel">
@@ -3357,13 +3357,13 @@
   </div>
   <div id="avatar-frame-modal" class="modal">
     <div class="modal-content">
-      <div class="modal-header"> <span>选择头像框</span>
-        <div class="header-actions"> <button id="manage-frames-btn" class="action-button">管理</button> <button id="upload-custom-frame-btn" class="action-button">上传</button> <button id="batch-import-frames-btn" class="action-button">批量</button> </div>
+      <div class="modal-header"> <span>Select Avatar Frame</span>
+        <div class="header-actions"> <button id="manage-frames-btn" class="action-button">Manage</button> <button id="upload-custom-frame-btn" class="action-button">Upload</button> <button id="batch-import-frames-btn" class="action-button">Batch</button> </div>
       </div>
       <div class="modal-body">
         <div class="frame-tabs">
-          <div id="ai-frame-tab" class="frame-tab active">对方的</div>
-          <div id="my-frame-tab" class="frame-tab">我的</div>
+          <div id="ai-frame-tab" class="frame-tab active">Other's</div>
+          <div id="my-frame-tab" class="frame-tab">Mine</div>
         </div>
         <div id="ai-frame-content" class="frame-content">
           <div id="ai-frame-grid" class="frame-grid"> </div>

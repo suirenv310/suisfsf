@@ -19,7 +19,7 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
       .then(registration => {
-        console.log('ServiceWorker 注册成功');
+        console.log('ServiceWorker registration successful');
         
         // 启动心跳！
         startServiceWorkerHeartbeat(); 
@@ -30,7 +30,7 @@ if ('serviceWorker' in navigator) {
         }
       })
       .catch(error => {
-        console.log('ServiceWorker 注册失败: ', error);
+        console.log('ServiceWorker registration failed: ', error);
       });
   });
   
@@ -44,7 +44,7 @@ if ('serviceWorker' in navigator) {
       `], { type: 'application/javascript' });
       const worker = new Worker(URL.createObjectURL(blob));
       worker.onmessage = () => {
-          // Worker 发消息唤醒主线程，主线程再去戳 SW
+          // Worker sends a message to wake up the main thread, which then pings the SW
           if (navigator.serviceWorker.controller) {
               navigator.serviceWorker.controller.postMessage('ping');
           }
@@ -95,7 +95,7 @@ function generateRandomPacketAmounts(totalAmount, count) {
         [amounts[i], amounts[j]] = [amounts[j], amounts[i]];
     }
     
-    console.log(`[红包生成]: 总金额 ${totalAmount}, 数量 ${count}. 分配结果:`, amounts);
+    console.log(`[Red Packet Generation]: Total Amount ${totalAmount}, Count ${count}. Distribution Result:`, amounts);
     return amounts;
 }
 
@@ -113,7 +113,7 @@ function getDeviceId() {
 
 
 const EPHONE_DEVICE_ID = getDeviceId();
-console.log(`EPhone 设备ID: ${EPHONE_DEVICE_ID}`);
+console.log(`EPhone Device ID: ${EPHONE_DEVICE_ID}`);
 
 
 let isPinActivated = localStorage.getItem('ephonePinActivated') === 'true';
@@ -121,216 +121,6 @@ let isPinActivated = localStorage.getItem('ephonePinActivated') === 'true';
 
 
 const translations = {
-  'zh-CN': {
-
-    save: '保存',
-    cancel: '取消',
-    confirm: '确定',
-    edit: '编辑',
-    done: '完成',
-    add: '添加',
-    back: '返回',
-    next: '下一步',
-    close: '关闭',
-    reset: '重置',
-    upload: '上传',
-    send: '发送',
-    manage: '管理',
-    share: '分享',
-    delete: '删除',
-    publish: '发布',
-    refresh: '刷新',
-    search: '搜索',
-    remove: '移除',
-    finish: '结束',
-    details: '详情',
-    settings: '设置',
-    title: '标题',
-    content: '内容',
-    category: '分类',
-    name: '名称',
-    description: '描述',
-    status: '状态',
-    ok: '好的',
-    error: '错误',
-    success: '成功',
-    warning: '警告',
-    loading: '加载中...',
-    processing: '处理中...',
-    pleaseWait: '请稍候...',
-    languageChangedAlert: '语言已切换，页面即将刷新以应用更改。',
-
-
-    // --- 主屏幕 & Dock ---
-    homeAppQQ: 'QQ',
-    homeAppWorldBook: '世界书',
-    homeAppAppearance: '外观设置',
-    homeAppRenderer: '渲染器',
-    homeAppApiSettings: '设置',
-    homeAppFont: '字体',
-    homeAppCPhone: 'CPhone',
-    homeAppDouban: '豆瓣',
-    homeAppPreset: '预设',
-    homeAppTutorial: '教程',
-    homeAppWerewolf: '狼人杀',
-    homeAppX: 'X',
-
-    // --- 聊天列表页 ---
-    chatListTitle: '消息',
-    navMessages: '消息',
-    navQzone: '动态',
-    navMemories: '回忆',
-    navFavorites: '收藏',
-    navNpcList: 'NPC',
-
-    // --- QZone & 动态 ---
-    qzoneTitle: '好友动态',
-    qzoneActionShuoshuo: '说说',
-    qzoneActionPost: '动态',
-    qzoneActionAlbum: '相册',
-
-    // --- CPhone (角色手机) ---
-    cphoneTitleSelect: '选择一部手机',
-    cphoneAppQQ: 'QQ',
-    cphoneAppAlbum: '相册',
-    cphoneAppBrowser: '浏览器',
-    cphoneAppTaobao: '淘宝',
-    cphoneAppMemo: '备忘录',
-    cphoneAppDiary: '日记',
-    cphoneAppAmap: '高德地图',
-    cphoneAppUsage: 'App记录',
-    cphoneAppMusic: '网易云',
-    cphoneAppEphone: 'Ephone',
-    cphoneAppFootprints: '足迹',
-    cphoneAlbumTitle: 'TA的相册',
-    cphoneBrowserTitle: 'TA的浏览器历史',
-    cphoneTaobaoTitle: 'TA的淘宝订单',
-    cphoneWalletTitle: '钱包',
-    cphoneMemoTitle: '备忘录',
-    cphoneDiaryTitle: '日记',
-    cphoneUsageTitle: 'App使用记录',
-    cphoneMusicTitle: 'TA的歌单',
-    cphoneArticleTitle: '文章',
-    cphoneSimulatedChatPlaceholder: '这是模拟对话，无法发送消息',
-
-    // --- 世界书 ---
-    worldBookTitle: '世界书',
-    worldBookEditorTitle: '编辑世界书',
-    worldBookEntryEditorTitle: '编辑条目',
-    worldBookNameLabel: '书名',
-    worldBookCategoryLabel: '分类',
-    worldBookEntriesLabel: '内容条目',
-    worldBookAddEntryBtn: '[+] 添加新条目',
-    worldBookNamePlaceholder: '请输入世界书的名称...',
-    worldBookImportTitle: '导入世界书',
-
-    // --- 预设 ---
-    presetTitle: '预设',
-    presetEditorTitle: '编辑预设',
-    presetNameLabel: '预设名称',
-    presetCategoryLabel: '分类',
-    presetEntriesLabel: '内容条目',
-    presetAddEntryBtn: '[+] 添加新条目',
-
-    // --- 教程 ---
-    tutorialTitle: '教程',
-
-    // --- API 设置 ---
-    apiSettingsTitle: 'API 设置',
-    languageLabel: '语言',
-    apiPresetManagement: 'API 预设管理',
-    apiPresetSelectLabel: '选择或切换预设',
-    apiPrimarySettings: '主API设置 (用于聊天)',
-    apiProxyUrlLabel: '反代地址 (不需要添加/v1噢~)',
-    apiKeyLabel: '密钥 (API Key)',
-    apiModelLabel: '模型',
-    apiFetchModelsBtn: '拉取主模型',
-    apiSecondarySettings: '副API设置 (用于总结长期记忆)',
-    apiSecondaryProxyUrlLabel: '副反代地址',
-    apiSecondaryKeyLabel: '副密钥',
-    apiSecondaryModelLabel: '副模型',
-    apiFetchSecondaryModelsBtn: '拉取副模型',
-    apiBgActivitySettings: '后台活动设置',
-    apiEnableBgActivityLabel: '启用后台角色活动',
-    apiBgIntervalLabel: '后台活动检测间隔 (秒)',
-    apiBlockCooldownLabel: 'AI被拉黑后冷静期 (小时)',
-    apiTtsSettings: '语音消息设置 (Minimax TTS)',
-    apiTtsModelLabel: '语音模型 (Model)',
-    apiPerformanceSettings: '性能与显示设置',
-    apiChatListRenderWindowLabel: '聊天列表每次加载条数',
-    apiChatRenderWindowLabel: '聊天界面初始加载条数',
-    apiImageGenSettings: '生图功能设置',
-    apiEnableImageGenLabel: '启用AI生图功能',
-    apiEnableNovelAILabel: '启用 NovelAI 图像生成',
-    apiNovelAIModelLabel: 'NovelAI 模型',
-    apiNovelAIKeyLabel: 'NovelAI API Key',
-    apiNovelAIGenSettingsBtn: '生成设置',
-    apiNovelAITestBtn: '测试生成',
-    apiStorageOptimization: '存储空间优化',
-    apiCompressImagesBtn: '一键压缩本地图片',
-    apiSaveAllBtn: '保存所有设置',
-    apiExportDataBtn: '导出数据',
-    apiImportDataBtn: '导入备份文件',
-    apiCleanupDataBtn: '清理冗余数据',
-    apiDeleteWorldBooksBtn: '删除世界书',
-    apiAdvancedCleanupBtn: '高级数据清理',
-    apiCheckAndFixDataBtn: '数据检查与修复',
-
-    // --- 聊天界面 ---
-    chatHeaderOnline: '在线',
-    chatHeaderLongTermMemory: '长期记忆',
-    chatHeaderListenTogether: '一起听',
-    chatHeaderChatSettings: '聊天设置',
-    chatSelectionCancel: '取消',
-    chatSelectionScreenshot: '长截图',
-    chatSelectionFavorite: '收藏',
-    chatSelectionShare: '分享',
-    chatSelectionSoftDelete: '删除(通知AI)',
-    chatSelectionHardDelete: '彻底删除',
-    chatReplyTo: '回复',
-    chatInputPlaceholder: '输入消息...',
-    chatWaitForReply: '等待回复',
-
-    // --- 外观设置 ---
-    appearanceTitle: '外观设置',
-    appearanceSaveAll: '保存所有外观设置',
-
-    // --- 字体设置 ---
-    fontSettingsTitle: '字体设置',
-    fontPresetManagement: '字体预设管理',
-    fontFileUrlLabel: '字体文件URL (.ttf, .otf, .woff等)',
-    fontPreviewLabel: '实时预览',
-    fontPreviewText1: '你好世界 Hello World',
-    fontPreviewText2: '这是字体预览效果，12345。',
-    fontSaveAndApply: '保存并应用',
-    fontResetDefault: '恢复默认字体',
-
-    // --- 渲染规则 ---
-    rendererTitle: '渲染规则',
-    rendererEditorTitle: '编辑规则',
-    rendererCreateTitle: '创建新规则',
-    rendererRuleName: '规则名称',
-    rendererBindScope: '绑定范围',
-    rendererScopeGlobal: '公用 (所有角色)',
-    rendererRegex: '正则表达式 (使用g作为标志)',
-    rendererHtmlTemplate: 'HTML 模板 (用 $1, $2 引用)',
-    rendererEnableRule: '启用规则',
-
-    // --- 其他 ---
-    myAlbumTitle: '我的相册',
-    albumPhotosTitle: '相册名称',
-    npcEditorTitleAdd: '添加 NPC',
-    npcEditorTitleEdit: '编辑 NPC',
-    npcAvatarLabel: 'NPC 头像',
-    npcUploadAvatar: '上传头像',
-    npcNicknameLabel: 'NPC 昵称',
-    npcPersonaLabel: 'NPC 人设',
-    npcEnableBgActivity: '启用独立后台活动',
-    npcActionCooldown: '独立行动冷却 (分钟)',
-    npcAssociatedChars: '关联的角色 (NPC会去评论这些角色的动态)',
-  
-
-  },
   'en': {
 
     save: 'Save',
@@ -368,38 +158,38 @@ const translations = {
     loading: 'Loading...',
     processing: 'Processing...',
     pleaseWait: 'Please wait...',
-    languageChangedAlert: 'Language switched. The page will reload to apply changes.',
+    languageChangedAlert: 'Language has been changed, the page will refresh to apply the changes.',
 
 
-    // --- Home Screen & Dock ---
+    // --- Main Screen & Dock ---
     homeAppQQ: 'QQ',
     homeAppWorldBook: 'World Book',
-    homeAppAppearance: 'Appearance',
+    homeAppAppearance: 'Appearance Settings',
     homeAppRenderer: 'Renderer',
-    homeAppApiSettings: 'Settings',
-    homeAppFont: 'Fonts',
+    homeAppApiSettings: 'API Settings',
+    homeAppFont: 'Font',
     homeAppCPhone: 'CPhone',
     homeAppDouban: 'Douban',
-    homeAppPreset: 'Presets',
+    homeAppPreset: 'Preset',
     homeAppTutorial: 'Tutorial',
     homeAppWerewolf: 'Werewolf',
     homeAppX: 'X',
 
-    // --- Chat List Screen ---
+    // --- Chat List Page ---
     chatListTitle: 'Messages',
     navMessages: 'Messages',
-    navQzone: 'Moments',
+    navQzone: 'QZone',
     navMemories: 'Memories',
     navFavorites: 'Favorites',
-    navNpcList: 'NPCs',
+    navNpcList: 'NPC',
 
-    // --- QZone & Moments ---
-    qzoneTitle: 'Moments',
-    qzoneActionShuoshuo: 'Status',
+    // --- QZone & 动态 ---
+    qzoneTitle: 'Friend Updates',
+    qzoneActionShuoshuo: 'Shuoshuo',
     qzoneActionPost: 'Post',
     qzoneActionAlbum: 'Album',
 
-    // --- CPhone (Character's Phone) ---
+    // --- CPhone (角色手机) ---
     cphoneTitleSelect: 'Select a Phone',
     cphoneAppQQ: 'QQ',
     cphoneAppAlbum: 'Album',
@@ -412,16 +202,16 @@ const translations = {
     cphoneAppMusic: 'Music',
     cphoneAppEphone: 'Ephone',
     cphoneAppFootprints: 'Footprints',
-    cphoneAlbumTitle: 'Their Album',
-    cphoneBrowserTitle: 'Their Browser History',
-    cphoneTaobaoTitle: 'Their Taobao Orders',
+    cphoneAlbumTitle: 'TA\'s Album',
+    cphoneBrowserTitle: 'TA\'s Browser History',
+    cphoneTaobaoTitle: 'TA\'s Taobao Orders',
     cphoneWalletTitle: 'Wallet',
     cphoneMemoTitle: 'Memo',
     cphoneDiaryTitle: 'Diary',
-    cphoneUsageTitle: 'App Usage Log',
-    cphoneMusicTitle: 'Their Playlist',
+    cphoneUsageTitle: 'App Usage',
+    cphoneMusicTitle: 'TA\'s Playlist',
     cphoneArticleTitle: 'Article',
-    cphoneSimulatedChatPlaceholder: 'This is a simulated chat, messages cannot be sent',
+    cphoneSimulatedChatPlaceholder: 'This is a simulated conversation, messages cannot be sent.',
 
     // --- World Book ---
     worldBookTitle: 'World Book',
@@ -429,17 +219,17 @@ const translations = {
     worldBookEntryEditorTitle: 'Edit Entry',
     worldBookNameLabel: 'Book Name',
     worldBookCategoryLabel: 'Category',
-    worldBookEntriesLabel: 'Content Entries',
+    worldBookEntriesLabel: 'Entries',
     worldBookAddEntryBtn: '[+] Add New Entry',
     worldBookNamePlaceholder: 'Enter the name of the world book...',
     worldBookImportTitle: 'Import World Book',
 
-    // --- Presets ---
-    presetTitle: 'Presets',
+    // --- Preset ---
+    presetTitle: 'Preset',
     presetEditorTitle: 'Edit Preset',
     presetNameLabel: 'Preset Name',
     presetCategoryLabel: 'Category',
-    presetEntriesLabel: 'Content Entries',
+    presetEntriesLabel: 'Entries',
     presetAddEntryBtn: '[+] Add New Entry',
 
     // --- Tutorial ---
@@ -450,26 +240,25 @@ const translations = {
     languageLabel: 'Language',
     apiPresetManagement: 'API Preset Management',
     apiPresetSelectLabel: 'Select or Switch Preset',
-    apiPrimarySettings: 'Primary API Settings (for Chat)',
-    apiProxyUrlLabel: 'Proxy URL (No /v1 needed~)',
+    apiPrimarySettings: 'Primary API Settings (for chat)',
+    apiProxyUrlLabel: 'Proxy URL (no need to add /v1~)',
     apiKeyLabel: 'API Key',
     apiModelLabel: 'Model',
     apiFetchModelsBtn: 'Fetch Primary Models',
-    apiSecondarySettings: 'Secondary API Settings (for Summarization)',
+    apiSecondarySettings: 'Secondary API Settings (for summarizing long-term memory)',
     apiSecondaryProxyUrlLabel: 'Secondary Proxy URL',
     apiSecondaryKeyLabel: 'Secondary API Key',
     apiSecondaryModelLabel: 'Secondary Model',
     apiFetchSecondaryModelsBtn: 'Fetch Secondary Models',
-    apiTemperatureLabel: 'API Temperature',
     apiBgActivitySettings: 'Background Activity Settings',
     apiEnableBgActivityLabel: 'Enable Background Character Activity',
-    apiBgIntervalLabel: 'Background Activity Interval (sec)',
+    apiBgIntervalLabel: 'Background Activity Check Interval (seconds)',
     apiBlockCooldownLabel: 'AI Block Cooldown (hours)',
-    apiTtsSettings: 'Voice Message Settings (Minimax TTS)',
-    apiTtsModelLabel: 'Voice Model',
+    apiTtsSettings: 'TTS Settings (Minimax TTS)',
+    apiTtsModelLabel: 'TTS Model',
     apiPerformanceSettings: 'Performance & Display Settings',
-    apiChatListRenderWindowLabel: 'Chat List Batch Load Count',
-    apiChatRenderWindowLabel: 'Chat View Initial Load Count',
+    apiChatListRenderWindowLabel: 'Chat List Render Window',
+    apiChatRenderWindowLabel: 'Chat Render Window',
     apiImageGenSettings: 'Image Generation Settings',
     apiEnableImageGenLabel: 'Enable AI Image Generation',
     apiEnableNovelAILabel: 'Enable NovelAI Image Generation',
@@ -482,12 +271,12 @@ const translations = {
     apiSaveAllBtn: 'Save All Settings',
     apiExportDataBtn: 'Export Data',
     apiImportDataBtn: 'Import Backup File',
-    apiCleanupDataBtn: 'Cleanup Redundant Data',
+    apiCleanupDataBtn: 'Clean Up Redundant Data',
     apiDeleteWorldBooksBtn: 'Delete World Books',
     apiAdvancedCleanupBtn: 'Advanced Data Cleanup',
-    apiCheckAndFixDataBtn: 'Data Check & Repair',
+    apiCheckAndFixDataBtn: 'Check and Fix Data',
 
-    // --- Chat Screen ---
+    // --- Chat Interface ---
     chatHeaderOnline: 'Online',
     chatHeaderLongTermMemory: 'Long-term Memory',
     chatHeaderListenTogether: 'Listen Together',
@@ -497,10 +286,10 @@ const translations = {
     chatSelectionFavorite: 'Favorite',
     chatSelectionShare: 'Share',
     chatSelectionSoftDelete: 'Delete (Notify AI)',
-    chatSelectionHardDelete: 'Erase',
-    chatReplyTo: 'Reply to',
-    chatInputPlaceholder: 'Type a message...',
-    chatWaitForReply: 'Wait for Reply',
+    chatSelectionHardDelete: 'Delete Permanently',
+    chatReplyTo: 'Reply',
+    chatInputPlaceholder: 'Enter message...',
+    chatWaitForReply: 'Waiting for reply...',
 
     // --- Appearance Settings ---
     appearanceTitle: 'Appearance Settings',
@@ -511,24 +300,24 @@ const translations = {
     fontPresetManagement: 'Font Preset Management',
     fontFileUrlLabel: 'Font File URL (.ttf, .otf, .woff, etc.)',
     fontPreviewLabel: 'Live Preview',
-    fontPreviewText1: 'Hello World 你好世界',
-    fontPreviewText2: 'This is a font preview effect, 12345.',
+    fontPreviewText1: 'Hello World',
+    fontPreviewText2: 'This is a font preview, 12345.',
     fontSaveAndApply: 'Save and Apply',
     fontResetDefault: 'Reset to Default Font',
 
-    // --- Renderer ---
-    rendererTitle: 'Rendering Rules',
+    // --- Renderer Rules ---
+    rendererTitle: 'Renderer Rules',
     rendererEditorTitle: 'Edit Rule',
     rendererCreateTitle: 'Create New Rule',
     rendererRuleName: 'Rule Name',
-    rendererBindScope: 'Binding Scope',
+    rendererBindScope: 'Bind Scope',
     rendererScopeGlobal: 'Global (All Characters)',
     rendererRegex: 'Regular Expression (use g flag)',
-    rendererHtmlTemplate: 'HTML Template (use $1, $2)',
+    rendererHtmlTemplate: 'HTML Template (use $1, $2 for references)',
     rendererEnableRule: 'Enable Rule',
 
     // --- Others ---
-    myAlbumTitle: 'My Albums',
+    myAlbumTitle: 'My Album',
     albumPhotosTitle: 'Album Name',
     npcEditorTitleAdd: 'Add NPC',
     npcEditorTitleEdit: 'Edit NPC',
@@ -536,19 +325,230 @@ const translations = {
     npcUploadAvatar: 'Upload Avatar',
     npcNicknameLabel: 'NPC Nickname',
     npcPersonaLabel: 'NPC Persona',
-    npcEnableBgActivity: 'Enable Independent Background Activity',
-    npcActionCooldown: 'Independent Action Cooldown (min)',
-    npcAssociatedChars: 'Associated Characters (NPC will comment on their moments)',
+    npcEnableBgActivity: 'Enable Background Activity',
+    npcActionCooldown: 'Action Cooldown (minutes)',
+    npcAssociatedChars: 'Associated Characters (NPC will comment on these characters\' posts)',
+  
+
+  },
+  'vi-VN': {
+
+    save: 'Lưu',
+    cancel: 'Hủy',
+    confirm: 'Xác nhận',
+    edit: 'Chỉnh sửa',
+    done: 'Xong',
+    add: 'Thêm',
+    back: 'Quay lại',
+    next: 'Tiếp theo',
+    close: 'Đóng',
+    reset: 'Đặt lại',
+    upload: 'Tải lên',
+    send: 'Gửi',
+    manage: 'Quản lý',
+    share: 'Chia sẻ',
+    delete: 'Xóa',
+    publish: 'Xuất bản',
+    refresh: 'Làm mới',
+    search: 'Tìm kiếm',
+    remove: 'Gỡ bỏ',
+    finish: 'Hoàn tất',
+    details: 'Chi tiết',
+    settings: 'Cài đặt',
+    title: 'Tiêu đề',
+    content: 'Nội dung',
+    category: 'Danh mục',
+    name: 'Tên',
+    description: 'Mô tả',
+    status: 'Trạng thái',
+    ok: 'OK',
+    error: 'Lỗi',
+    success: 'Thành công',
+    warning: 'Cảnh báo',
+    loading: 'Đang tải...',
+    processing: 'Đang xử lý...',
+    pleaseWait: 'Vui lòng chờ...',
+    languageChangedAlert: 'Ngôn ngữ đã được chuyển. Trang sẽ tải lại để áp dụng thay đổi.',
+
+
+    // --- Home Screen & Dock ---
+    homeAppQQ: 'QQ',
+    homeAppWorldBook: 'World Book',
+    homeAppAppearance: 'Giao diện',
+    homeAppRenderer: 'Renderer',
+    homeAppApiSettings: 'Cài đặt API',
+    homeAppFont: 'Phông chữ',
+    homeAppCPhone: 'Điện thoại',
+    homeAppDouban: 'Douban',
+    homeAppPreset: 'Cài đặt trước',
+    homeAppTutorial: 'Hướng dẫn',
+    homeAppWerewolf: 'Ma sói',
+    homeAppX: 'X',
+
+    // --- Chat List Screen ---
+    chatListTitle: 'Tin nhắn',
+    navMessages: 'Tin nhắn',
+    navQzone: 'Khoảnh khắc',
+    navMemories: 'Kỷ niệm',
+    navFavorites: 'Yêu thích',
+    navNpcList: 'NPC',
+
+    // --- QZone & Moments ---
+    qzoneTitle: 'Khoảnh khắc',
+    qzoneActionShuoshuo: 'Trạng thái',
+    qzoneActionPost: 'Bài viết',
+    qzoneActionAlbum: 'Album',
+
+    // --- CPhone (Character's Phone) ---
+    cphoneTitleSelect: 'Chọn điện thoại',
+    cphoneAppQQ: 'QQ',
+    cphoneAppAlbum: 'Album',
+    cphoneAppBrowser: 'Trình duyệt',
+    cphoneAppTaobao: 'Taobao',
+    cphoneAppMemo: 'Ghi chú',
+    cphoneAppDiary: 'Nhật ký',
+    cphoneAppAmap: 'Bản đồ',
+    cphoneAppUsage: 'Sử dụng ứng dụng',
+    cphoneAppMusic: 'Âm nhạc',
+    cphoneAppEphone: 'Điện thoại',
+    cphoneAppFootprints: 'Dấu chân',
+    cphoneAlbumTitle: 'Album của họ',
+    cphoneBrowserTitle: 'Lịch sử trình duyệt của họ',
+    cphoneTaobaoTitle: 'Đơn hàng Taobao của họ',
+    cphoneWalletTitle: 'Ví',
+    cphoneMemoTitle: 'Ghi chú',
+    cphoneDiaryTitle: 'Nhật ký',
+    cphoneUsageTitle: 'Nhật ký sử dụng ứng dụng',
+    cphoneMusicTitle: 'Danh sách phát của họ',
+    cphoneArticleTitle: 'Bài viết',
+    cphoneSimulatedChatPlaceholder: 'Đây là một cuộc trò chuyện mô phỏng, tin nhắn không thể gửi',
+
+    // --- World Book ---
+    worldBookTitle: 'World Book',
+    worldBookEditorTitle: 'Chỉnh sửa World Book',
+    worldBookEntryEditorTitle: 'Chỉnh sửa mục',
+    worldBookNameLabel: 'Tên sách',
+    worldBookCategoryLabel: 'Danh mục',
+    worldBookEntriesLabel: 'Nội dung mục',
+    worldBookAddEntryBtn: '[+] Thêm mục mới',
+    worldBookNamePlaceholder: 'Nhập tên của World Book...',
+    worldBookImportTitle: 'Nhập World Book',
+
+    // --- Presets ---
+    presetTitle: 'Cài đặt trước',
+    presetEditorTitle: 'Chỉnh sửa Cài đặt trước',
+    presetNameLabel: 'Tên Cài đặt trước',
+    presetCategoryLabel: 'Danh mục',
+    presetEntriesLabel: 'Nội dung mục',
+    presetAddEntryBtn: '[+] Thêm mục mới',
+
+    // --- Tutorial ---
+    tutorialTitle: 'Hướng dẫn',
+
+    // --- API Settings ---
+    apiSettingsTitle: 'Cài đặt API',
+    languageLabel: 'Ngôn ngữ',
+    apiPresetManagement: 'Quản lý Cài đặt API',
+    apiPresetSelectLabel: 'Chọn hoặc Chuyển Cài đặt',
+    apiPrimarySettings: 'Cài đặt API Chính (cho Chat)',
+    apiProxyUrlLabel: 'Proxy URL (Không cần /v1~)',
+    apiKeyLabel: 'API Key',
+    apiModelLabel: 'Model',
+    apiFetchModelsBtn: 'Lấy Mẫu Chính',
+    apiSecondarySettings: 'Cài đặt API Phụ (cho Tóm tắt)',
+    apiSecondaryProxyUrlLabel: 'Proxy URL Phụ',
+    apiSecondaryKeyLabel: 'API Key Phụ',
+    apiSecondaryModelLabel: 'Model Phụ',
+    apiFetchSecondaryModelsBtn: 'Lấy Mẫu Phụ',
+    apiTemperatureLabel: 'Nhiệt độ API',
+    apiBgActivitySettings: 'Cài đặt Hoạt động Nền',
+    apiEnableBgActivityLabel: 'Bật Hoạt động Nhân vật Nền',
+    apiBgIntervalLabel: 'Khoảng thời gian Hoạt động Nền (giây)',
+    apiBlockCooldownLabel: 'Thời gian chờ AI Block (giờ)',
+    apiTtsSettings: 'Cài đặt Tin nhắn Giọng nói (Minimax TTS)',
+    apiTtsModelLabel: 'Mẫu Giọng nói',
+    apiPerformanceSettings: 'Cài đặt Hiệu suất & Hiển thị',
+    apiChatListRenderWindowLabel: 'Số lượng tải lô danh sách trò chuyện',
+    apiChatRenderWindowLabel: 'Số lượng tải ban đầu của chế độ xem trò chuyện',
+    apiImageGenSettings: 'Cài đặt Tạo Hình ảnh',
+    apiEnableImageGenLabel: 'Bật Tạo Hình ảnh AI',
+    apiEnableNovelAILabel: 'Bật Tạo Hình ảnh NovelAI',
+    apiNovelAIModelLabel: 'Mẫu NovelAI',
+    apiNovelAIKeyLabel: 'API Key NovelAI',
+    apiNovelAIGenSettingsBtn: 'Cài đặt Tạo Hình ảnh',
+    apiNovelAITestBtn: 'Kiểm tra Tạo Hình ảnh',
+    apiStorageOptimization: 'Tối ưu hóa Lưu trữ',
+    apiCompressImagesBtn: 'Nén Hình ảnh Cục bộ',
+    apiSaveAllBtn: 'Lưu Tất cả Cài đặt',
+    apiExportDataBtn: 'Xuất Dữ liệu',
+    apiImportDataBtn: 'Nhập Tệp Sao lưu',
+    apiCleanupDataBtn: 'Dọn dẹp Dữ liệu Thừa',
+    apiDeleteWorldBooksBtn: 'Xóa World Books',
+    apiAdvancedCleanupBtn: 'Dọn dẹp Dữ liệu Nâng cao',
+    apiCheckAndFixDataBtn: 'Kiểm tra & Sửa Dữ liệu',
+
+    // --- Chat Screen ---
+    chatHeaderOnline: 'Trực tuyến',
+    chatHeaderLongTermMemory: 'Bộ nhớ Dài hạn',
+    chatHeaderListenTogether: 'Nghe Cùng nhau',
+    chatHeaderChatSettings: 'Cài đặt Chat',
+    chatSelectionCancel: 'Hủy',
+    chatSelectionScreenshot: 'Chụp màn hình dài',
+    chatSelectionFavorite: 'Yêu thích',
+    chatSelectionShare: 'Chia sẻ',
+    chatSelectionSoftDelete: 'Xóa (Thông báo AI)',
+    chatSelectionHardDelete: 'Xóa hoàn toàn',
+    chatReplyTo: 'Trả lời',
+    chatInputPlaceholder: 'Nhập tin nhắn...',
+    chatWaitForReply: 'Đang chờ phản hồi',
+
+    // --- Appearance Settings ---
+    appearanceTitle: 'Cài đặt Giao diện',
+    appearanceSaveAll: 'Lưu Tất cả Cài đặt Giao diện',
+
+    // --- Font Settings ---
+    fontSettingsTitle: 'Cài đặt Font',
+    fontPresetManagement: 'Quản lý Cài đặt Font',
+    fontFileUrlLabel: 'URL Tệp Font (.ttf, .otf, .woff, v.v.)',
+    fontPreviewLabel: 'Xem Trước Trực Tiếp',
+    fontPreviewText1: 'Hello World 你好世界',
+    fontPreviewText2: 'Đây là hiệu ứng xem trước font, 12345.',
+    fontSaveAndApply: 'Lưu và Áp dụng',
+    fontResetDefault: 'Đặt lại Font Mặc định',
+
+    // --- Renderer ---
+    rendererTitle: 'Quy tắc Render',
+    rendererEditorTitle: 'Chỉnh sửa Quy tắc',
+    rendererCreateTitle: 'Tạo Quy tắc Mới',
+    rendererRuleName: 'Tên Quy tắc',
+    rendererBindScope: 'Phạm vi Ràng buộc',
+    rendererScopeGlobal: 'Toàn cầu (Tất cả Nhân vật)',
+    rendererRegex: 'Biểu thức Chính quy (sử dụng cờ g)',
+    rendererHtmlTemplate: 'Mẫu HTML (sử dụng $1, $2)',
+    rendererEnableRule: 'Bật Quy tắc',
+
+    // --- Others ---
+    myAlbumTitle: 'Album của tôi',
+    albumPhotosTitle: 'Tên Album',
+    npcEditorTitleAdd: 'Thêm NPC',
+    npcEditorTitleEdit: 'Chỉnh sửa NPC',
+    npcAvatarLabel: 'Avatar NPC',
+    npcUploadAvatar: 'Tải lên Avatar',
+    npcNicknameLabel: 'Biệt danh NPC',
+    npcPersonaLabel: 'Persona NPC',
+    npcEnableBgActivity: 'Bật Hoạt động Nền Độc lập',
+    npcActionCooldown: 'Thời gian chờ Hành động Độc lập (phút)',
+    npcAssociatedChars: 'Nhân vật Liên quan (NPC sẽ bình luận về khoảnh khắc của họ)',
   
   }
 };
 
-let currentLanguage = 'zh-CN';
+let currentLanguage = 'en'; // Mặc định là tiếng Anh, sẽ được ghi đè bởi initLanguage() sau này
 
 function setLanguage(lang) {
   if (!translations[lang]) {
-    console.warn(`Language "${lang}" not found. Defaulting to 'zh-CN'.`);
-    lang = 'zh-CN';
+    console.warn(`Language "${lang}" not found. Defaulting to 'en'.`);
+    lang = 'en';
   }
   currentLanguage = lang;
   localStorage.setItem('ephone-language', lang);
@@ -577,7 +577,7 @@ function setLanguage(lang) {
 }
 
 function initLanguage() {
-  const savedLang = localStorage.getItem('ephone-language') || 'zh-CN';
+  const savedLang = localStorage.getItem('ephone-language') || 'en';
   const langSelector = document.getElementById('language-select');
 
   if (langSelector) {
@@ -612,18 +612,18 @@ function initLanguage() {
         document.body.removeChild(link);
       }, 100);
 
-      console.log('✅ [NAI下载] 开始下载图片:', filename);
+      console.log('✅ [NAI Download] Start downloading image:', filename);
 
-      // 显示下载提示
+      // Show download toast
       showDownloadToast();
     } catch (error) {
-      console.error('❌ [NAI下载] 下载失败:', error);
-      showDownloadToast('下载失败，请重试', 'error');
+      console.error('❌ [NAI Download] Download failed:', error);
+      showDownloadToast('Download failed, please try again', 'error');
     }
   }
 
  
-  function showDownloadToast(message = '📥 图片下载中...', type = 'success') {
+  function showDownloadToast(message = '📥 Downloading image...', type = 'success') {
     const toast = document.createElement('div');
     toast.textContent = message;
     toast.style.cssText = `
@@ -743,7 +743,7 @@ function initLanguage() {
         e.preventDefault();
         e.stopPropagation();
 
-        console.log('🖼️ [NAI下载] 检测到三击NAI图片');
+        console.log('🖼️ [NAI Download] Detected triple click on NAI image');
 
       
         addVisualFeedback(target);
@@ -752,8 +752,8 @@ function initLanguage() {
         const imageSrc = target.src;
 
         if (!imageSrc || imageSrc === 'about:blank') {
-          console.warn('⚠️ [NAI下载] 图片源为空，无法下载');
-          showDownloadToast('图片加载中，请稍后重试', 'error');
+          console.warn('⚠️ [NAI Download] Image source is empty, cannot download');
+          showDownloadToast('Image is loading, please try again later', 'error');
           return;
         }
 
@@ -772,8 +772,8 @@ function initLanguage() {
     }
   }, true); 
 
-  console.log('✅ [NAI下载] 三击下载功能已初始化');
-  console.log('💡 [NAI下载] 提示：三击任意NAI图片即可下载');
+  console.log('✅ [NAI Download] Triple click download feature initialized');
+  console.log('💡 [NAI Download] Tip: Triple click any NAI image to download');
 })();
 
 
@@ -784,11 +784,11 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js')
       .then(registration => {
 
-        console.log('ServiceWorker 注册成功，作用域为: ', registration.scope);
+        console.log('ServiceWorker registered successfully, scope is: ', registration.scope);
       })
       .catch(error => {
 
-        console.log('ServiceWorker 注册失败: ', error);
+        console.log('ServiceWorker registration failed: ', error);
       });
   });
 }
